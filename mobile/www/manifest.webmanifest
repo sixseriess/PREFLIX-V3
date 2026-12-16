@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "PREFLIX",
+  "short_name": "PREFLIX",
+  "description": "Your entertainment, all in one place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090910",
+  "theme_color": "#090910",
+  "icons": [
+    {
+      "src": "./icons/preflix.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
