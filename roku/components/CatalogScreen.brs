@@ -46,9 +46,7 @@ end sub
 
 sub onModeSelected()
     index = m.modes.buttonSelected
-    if index = 4
-        closeCatalog()
-    else if index >= 0 and index < m.modeNames.count()
+    if index >= 0 and index < m.modeNames.count()
         loadMode(index)
     end if
 end sub

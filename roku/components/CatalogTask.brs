@@ -10,10 +10,8 @@ function requestCatalog(endpoint as String, apiKey as String) as Object
     port = CreateObject("roMessagePort")
     transfer.SetUrl(url)
     transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
-    transfer.InitClientCertificates()
     transfer.SetMessagePort(port)
     transfer.SetConnectionTimeout(10000)
-    transfer.SetMinimumTransferRate(1, 10)
     transfer.RetainBodyOnError(true)
     transfer.AddHeader("Accept", "application/json")
 
