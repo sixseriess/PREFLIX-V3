@@ -152,7 +152,7 @@ sub init()
     m.providerScreen = m.top.findNode("providerScreen")
     m.selectedService = invalid
 
-    actionButton = CreateObject("roSGNode", "Button")
+    actionButton = CreateObject("roSGNode", "NavButton")
     actionButton.text = "OPEN / PLAY"
     actionButton.minWidth = 210
     actionButton.maxWidth = 230
@@ -160,13 +160,13 @@ sub init()
     m.actionButtons.appendChild(actionButton)
     m.actionButtons.buttonSelected = 0
 
-    previousButton = CreateObject("roSGNode", "Button")
+    previousButton = CreateObject("roSGNode", "NavButton")
     previousButton.text = "PREVIOUS"
     previousButton.minWidth = 130
     previousButton.maxWidth = 150
     previousButton.height = 44
     m.pageButtons.appendChild(previousButton)
-    nextButton = CreateObject("roSGNode", "Button")
+    nextButton = CreateObject("roSGNode", "NavButton")
     nextButton.text = "NEXT"
     nextButton.minWidth = 100
     nextButton.maxWidth = 120
@@ -174,19 +174,21 @@ sub init()
     m.pageButtons.appendChild(nextButton)
 
     for each region in m.regions
-        button = CreateObject("roSGNode", "Button")
+        button = CreateObject("roSGNode", "NavButton")
         button.text = region
         button.minWidth = 150
         button.maxWidth = 170
         button.height = 48
+        button.downFocusTarget = "searchBox"
         m.regionButtons.appendChild(button)
     end for
     for each category in m.categories
-        button = CreateObject("roSGNode", "Button")
+        button = CreateObject("roSGNode", "NavButton")
         button.text = category.title
         button.minWidth = 170
         button.maxWidth = 185
         button.height = 58
+        button.downFocusTarget = "serviceButtons"
         m.categoryButtons.appendChild(button)
     end for
 
@@ -299,7 +301,7 @@ sub renderServices()
 
     for index = firstIndex to lastIndex
         service = m.visibleServices[index]
-        button = CreateObject("roSGNode", "Button")
+        button = CreateObject("roSGNode", "NavButton")
         button.text = service.title
         button.minWidth = 190
         button.maxWidth = 220
