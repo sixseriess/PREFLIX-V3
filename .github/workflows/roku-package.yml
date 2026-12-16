@@ -37,23 +37,34 @@ jobs:
               print(f"XML OK: {path}")
           PY
           grep -q "TBCPL directory listing only" roku/components/HomeScene.brs
-      - name: Configure catalog API key
+      - name: Configure and verify TMDB API key
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          if [ -n "$TMDB_API_KEY" ]; then
-            python3 - <<'PY'
+          python3 - <<'PY'
           import os
           from pathlib import Path
+
+          key = os.environ.get("TMDB_API_KEY", "").strip()
+          if not key:
+              raise SystemExit(
+                  "ERROR: TMDB_API_KEY Actions secret is missing or empty. "
+                  "Add the TMDB v3 API Key under Settings > Secrets and variables > Actions."
+              )
+
           path = Path("roku/source/CatalogConfig.brs")
-          content = path.read_text()
-          content = content.replace("YOUR_TMDB_API_KEY", os.environ["TMDB_API_KEY"])
-          path.write_text(content)
-          print("TMDB API key configured for package.")
+          content = path.read_text(encoding="utf-8")
+          placeholder = '"YOUR_TMDB_API_KEY"'
+          if placeholder not in content:
+              raise SystemExit("ERROR: CatalogConfig.brs does not contain the expected key placeholder.")
+
+          path.write_text(content.replace(placeholder, '"' + key + '"'), encoding="utf-8")
+          packaged = path.read_text(encoding="utf-8")
+          if placeholder in packaged or key not in packaged:
+              raise SystemExit("ERROR: TMDB API key injection verification failed.")
+
+          print("TMDB v3 API key injected and verified (value hidden).")
           PY
-          else
-            echo "TMDB_API_KEY secret not set; catalog will display setup instructions."
-          fi
       - name: Package sideload ZIP
         run: |
           mkdir -p dist
