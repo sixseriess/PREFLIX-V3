@@ -278,7 +278,8 @@ sub onSearchChanged()
                 if service.DoesExist("streamUrl") then entry.streamUrl = service.streamUrl
                 if service.DoesExist("streamFormat") then entry.streamFormat = service.streamFormat
                 m.visibleServices.Push(entry)
-            end if        end for
+            end if
+        end for
     end for
     m.sectionTitle.text = "SEARCH RESULTS"
     m.sectionHint.text = StrI(m.visibleServices.count()) + " matching services in " + m.activeRegion
@@ -407,7 +408,8 @@ sub onProviderActionRequested()
     end if
 end sub
 
-sub onProviderClosed()    if m.providerScreen.closeRequested <> true then return
+sub onProviderClosed()
+    if m.providerScreen.closeRequested <> true then return
     m.providerScreen.closeRequested = false
     m.serviceButtons.setFocus(true)
 end sub
