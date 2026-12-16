@@ -9,68 +9,62 @@ function requestCatalog(endpoint as String, apiKey as String) as Object
     transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     transfer.InitClientCertificates()
     transfer.AddHeader("Accept", "application/json")
+    transfer.SetConnectionTimeout(15000)
+
     response = transfer.GetToString()
-    if response = invalid or response = "" then return invalid
+    responseCode = transfer.GetResponseCode()
+
+    if response = invalid or response = ""
+        if responseCode > 0
+            return { results: invalid, error: "TMDB connection returned HTTP " + StrI(responseCode) + "." }
+        end if
+        return { results: invalid, error: "Roku could not reach TMDB. Check the Roku internet connection, DNS, and date/time settings." }
+    end if
+
     payload = ParseJson(response)
-    if payload = invalid or payload.results = invalid then return invalid
-    return payload.results
+    if responseCode < 200 or responseCode >= 300
+        message = "TMDB returned HTTP " + StrI(responseCode) + "."
+        if payload <> invalid and payload.status_message <> invalid
+            message = message + " " + payload.status_message
+        end if
+        if responseCode = 401
+            message = message + " The v3 API Key was rejected; verify the TMDB_API_KEY secret."
+        end if
+        return { results: invalid, error: message }
+    end if
+
+    if payload = invalid
+        return { results: invalid, error: "TMDB responded, but Roku could not parse its JSON response." }
+    end if
+    if payload.results = invalid
+        message = "TMDB responded without a results list."
+        if payload.status_message <> invalid then message = message + " " + payload.status_message
+        return { results: invalid, error: message }
+    end if
+
+    return { results: payload.results, error: "" }
 end function
 
-sub loadCatalog()
+function loadCatalog() as Void
     apiKey = Trim(m.top.apiKey)
     if apiKey = "" or apiKey = "YOUR_TMDB_API_KEY"
-        m.top.errorMessage = "Catalog is not configured. Add the TMDB_API_KEY repository secret and rebuild PREFLIX."
+        m.top.errorMessage = "TMDB key is missing from this package. Confirm the TMDB_API_KEY Actions secret, then rebuild."
         m.top.results = []
         return
     end if
 
     mode = LCase(Trim(m.top.mode))
-    if mode = "home"
-        combined = []
-        movieResults = requestCatalog("https://api.themoviedb.org/3/movie/popular", apiKey)
-        tvResults = requestCatalog("https://api.themoviedb.org/3/tv/popular", apiKey)
-        trendingResults = requestCatalog("https://api.themoviedb.org/3/trending/all/week", apiKey)
-        if movieResults <> invalid
-            for each item in movieResults
-                item.home_type = "movie"
-                combined.Push(item)
-            end for
-        end if
-        if tvResults <> invalid
-            for each item in tvResults
-                item.home_type = "tv"
-                combined.Push(item)
-            end for
-        end if
-        if trendingResults <> invalid
-            for each item in trendingResults
-                if item.media_type = "movie" or item.media_type = "tv"
-                    item.home_type = item.media_type
-                    combined.Push(item)
-                end if
-            end for
-        end if
-        if combined.Count() = 0
-            m.top.errorMessage = "TMDB could not return titles. Check the API key and Roku internet connection."
-            m.top.results = []
-        else
-            m.top.errorMessage = ""
-            m.top.results = combined
-        end if
-        return
-    end if
-
     endpoint = "https://api.themoviedb.org/3/trending/all/week"
     if mode = "movies" then endpoint = "https://api.themoviedb.org/3/movie/popular"
     if mode = "shows" then endpoint = "https://api.themoviedb.org/3/tv/popular"
     if mode = "toprated" then endpoint = "https://api.themoviedb.org/3/movie/top_rated"
 
-    results = requestCatalog(endpoint, apiKey)
-    if results = invalid
-        m.top.errorMessage = "Could not load TMDB. Check the API key and Roku internet connection."
+    response = requestCatalog(endpoint, apiKey)
+    if response.results = invalid
+        m.top.errorMessage = response.error
         m.top.results = []
     else
-        m.top.results = results
         m.top.errorMessage = ""
+        m.top.results = response.results
     end if
-end sub
+end function
