@@ -29,7 +29,7 @@ sub refresh()
     if m.top.serviceDescription <> invalid then m.description.text = m.top.serviceDescription
     if m.top.integrationStatus <> invalid then m.status.text = m.top.integrationStatus
     if m.top.actionLabel <> invalid then m.actionButton.text = m.top.actionLabel
-    m.actionButton.disabled = (m.top.actionEnabled <> true)
+    m.actionButton.focusable = (m.top.actionEnabled = true)
 end sub
 
 sub onActionSelected()
