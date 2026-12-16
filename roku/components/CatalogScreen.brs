@@ -4,7 +4,7 @@ sub init()
     m.details = m.top.findNode("catalogDetails")
     m.modes = m.top.findNode("catalogModes")
     m.task = m.top.findNode("catalogTask")
-    m.apiKey = "YOUR_TMDB_API_KEY"
+    m.apiKey = getCatalogApiKey()
     m.modeNames = ["trending", "movies", "shows"]
 
     for each modeName in ["TRENDING", "MOVIES", "TV SHOWS"]
