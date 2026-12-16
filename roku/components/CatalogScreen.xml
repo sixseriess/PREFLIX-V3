@@ -14,6 +14,8 @@
     <ButtonGroup id="catalogModes" translation="[68,174]" layoutDirection="horiz" itemSpacing="12" />
     <PosterGrid id="catalogGrid" translation="[64,238]" itemSize="[190,285]" numRows="2" itemSpacing="[20,18]" />
     <Label id="catalogDetails" text="Select a title to see its description." translation="[68,652]" width="1110" height="34" font="font:SmallSystemFont" color="0xD6DFF0FF" />
+    <Label text="TMDB" translation="[68,690]" width="90" height="22" font="font:SmallBoldSystemFont" color="0x01B4E4FF" />
+    <Label text="This product uses the TMDB API but is not endorsed or certified by TMDB." translation="[160,690]" width="650" height="22" font="font:SmallSystemFont" color="0x8998B8FF" />
     <Label text="BACK  /  RETURN TO PREFLIX" translation="[870,688]" width="340" height="22" font="font:SmallBoldSystemFont" color="0x8998B8FF" />
     <CatalogTask id="catalogTask" />
   </children>
