@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="HomeScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
+  <children>
+    <Rectangle id="background" width="1920" height="1080" color="0x080B12FF" />
+    <Rectangle width="1920" height="8" color="0x8B5CF6FF" />
+    <Label id="brand" text="PREFLIX" translation="[112,66]" width="650" height="100" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
+    <Label text="YOUR STREAMING HOME" translation="[118,158]" width="700" height="40" font="font:SmallSystemFont" color="0x9BA7BAFF" />
+    <Label text="Everything you watch, in one place." translation="[116,260]" width="1100" height="64" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label text="Choose a service" translation="[118,355]" width="700" height="44" font="font:LargeSystemFont" color="0xDDE4F0FF" />
+    <Poster id="tubi" translation="[118,430]" width="300" height="190" />
+    <Poster id="pluto" translation="[452,430]" width="300" height="190" />
+    <Poster id="plex" translation="[786,430]" width="300" height="190" />
+    <Poster id="youtube" translation="[1120,430]" width="300" height="190" />
+    <Poster id="cbc" translation="[1454,430]" width="300" height="190" />
+    <Label id="tubiLabel" text="Tubi" translation="[118,640]" width="300" height="48" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="plutoLabel" text="Pluto TV" translation="[452,640]" width="300" height="48" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="plexLabel" text="Plex" translation="[786,640]" width="300" height="48" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="youtubeLabel" text="YouTube" translation="[1120,640]" width="300" height="48" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="cbcLabel" text="CBC Gem" translation="[1454,640]" width="300" height="48" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label text="Use your Roku remote to move between services and press OK to open." translation="[118,880]" width="1500" height="44" font="font:SmallSystemFont" color="0x8996AAFF" />
+    <Label id="status" text="PREFLIX TV  •  PREVIEW BUILD" translation="[118,970]" width="1000" height="36" font="font:SmallSystemFont" color="0x66758BFF" />
+  </children>
+</component>
