@@ -19,6 +19,8 @@ sub loadCatalog()
     url = endpoint + "?api_key=" + apiKey + "&language=en-US&page=1"
     transfer = CreateObject("roUrlTransfer")
     transfer.SetUrl(url)
+    transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
+    transfer.InitClientCertificates()
     transfer.AddHeader("Accept", "application/json")
     response = transfer.GetToString()
     if response = invalid or response = ""
