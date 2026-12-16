@@ -179,7 +179,7 @@ sub init()
         button.minWidth = 150
         button.maxWidth = 170
         button.height = 48
-        button.downFocusTarget = "searchBox"
+        button.downFocusTarget = "categoryButtons"
         m.regionButtons.appendChild(button)
     end for
     for each category in m.categories
