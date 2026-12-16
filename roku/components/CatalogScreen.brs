@@ -22,6 +22,7 @@ sub init()
     m.task.observeField("errorMessage", "onErrorMessage")
     m.top.closeRequested = false
     m.modes.buttonSelected = 0
+    loadMode(0)
 end sub
 
 sub loadMode(index as Integer)
