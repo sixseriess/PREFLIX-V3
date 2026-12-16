@@ -37,38 +37,26 @@ jobs:
 
       - name: Install iOS native dependencies
         run: |
-          if [ -f ios/App/Podfile ]; then
-            cd ios/App
-            pod install --repo-update
-          elif [ -f ios/Podfile ]; then
-            cd ios
-            pod install --repo-update
-          else
-            echo "No CocoaPods Podfile found; continuing with the generated Xcode project."
-          fi
+          set -euo pipefail
+          test -f ios/App/Podfile
+          cd ios/App
+          pod install --repo-update
+          test -d App.xcworkspace
 
       - name: Build unsigned iOS app
         run: |
-          if [ -d ios/App/App.xcworkspace ]; then
-            xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
-              -destination 'generic/platform=iOS' \
-              -derivedDataPath "$RUNNER_TEMP/PREFLIX-DerivedData" \
-              CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGNING_REQUIRED=NO \
-              CODE_SIGN_IDENTITY="" \
-              build
-          else
-            xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
-              -destination 'generic/platform=iOS' \
-              -derivedDataPath "$RUNNER_TEMP/PREFLIX-DerivedData" \
-              CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGNING_REQUIRED=NO \
-              CODE_SIGN_IDENTITY="" \
-              build
-          fi
+          set -euo pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/PREFLIX-DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
 
       - name: Package unsigned IPA for SideInstaller
         run: |
+          set -euo pipefail
           APP_PATH="$RUNNER_TEMP/PREFLIX-DerivedData/Build/Products/Release-iphoneos/App.app"
           test -d "$APP_PATH" || (echo "Built iOS app not found at $APP_PATH" && exit 1)
           mkdir -p "$RUNNER_TEMP/PREFLIX-IPA/Payload"
