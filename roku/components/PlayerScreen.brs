@@ -2,6 +2,7 @@ sub init()
     m.video = m.top.findNode("video")
     m.playerTitle = m.top.findNode("playerTitle")
     m.playerStatus = m.top.findNode("playerStatus")
+    m.top.closeRequested = false
     m.top.observeField("streamUrl", "onStreamChanged")
     m.video.observeField("state", "onVideoStateChanged")
     m.video.observeField("errorCode", "onVideoError")
@@ -53,7 +54,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if key = "back"
         m.video.control = "stop"
+        m.video.content = invalid
         m.top.visible = false
+        m.top.streamUrl = ""
         m.top.closeRequested = true
         return true
     end if
