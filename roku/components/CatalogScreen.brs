@@ -12,7 +12,6 @@ sub init()
     for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED", "BACK"]
         button = CreateObject("roSGNode", "NavButton")
         button.text = modeName
-        if modeName = "BACK" then button.actionName = "closeCatalog"
         button.minWidth = 145
         button.maxWidth = 185
         button.height = 48
@@ -23,7 +22,7 @@ sub init()
     m.modes.observeField("buttonSelected", "onModeSelected")
     m.grid.observeField("itemSelected", "onItemSelected")
     m.task.observeField("state", "onTaskStateChanged")
-    m.task.observeField("resultJson", "onResults")
+    m.task.observeField("catalogContent", "onResults")
     m.task.observeField("errorMessage", "onErrorMessage")
     m.top.observeField("visible", "onVisibilityChanged")
     m.top.closeRequested = false
@@ -38,8 +37,7 @@ end sub
 sub onVisibilityChanged()
     if m.top.visible
         m.modes.setFocus(true)
-        if not m.hasLoaded
-            m.hasLoaded = true
+        if not m.hasLoaded and m.task.state <> "run"
             loadMode(m.modes.buttonSelected)
         end if
     end if
@@ -47,7 +45,9 @@ end sub
 
 sub onModeSelected()
     index = m.modes.buttonSelected
-    if index >= 0 and index < m.modeNames.count()
+    if index = 4
+        closeCatalog()
+    else if index >= 0 and index < m.modeNames.count()
         loadMode(index)
     end if
 end sub
@@ -69,10 +69,10 @@ sub startMode(mode as String)
     m.pendingMode = ""
     m.status.text = "Loading " + mode + " titles..."
     m.details.text = "Choose a movie or show to view its overview."
+    m.grid.content = CreateObject("roSGNode", "ContentNode")
     m.task.apiKey = m.apiKey
     m.task.mode = mode
     m.task.errorMessage = ""
-    m.task.resultJson = ""
     m.task.control = "RUN"
 end sub
 
@@ -85,48 +85,20 @@ sub onTaskStateChanged()
     startMode(nextMode)
 end sub
 
-' This callback runs on the render thread. Parse the plain JSON string and
-' create all ContentNodes here, never in the Task thread.
+' The Task returns a ready-made ContentNode. No JSON parsing or poster-node
+' construction is performed on the render thread.
 sub onResults()
-    raw = m.task.resultJson
-    if raw = invalid or raw = "" then return
-
-    items = ParseJson(raw)
-    if items = invalid
-        m.status.text = "TMDB returned catalog data that could not be read."
-        return
-    end if
-
-    content = CreateObject("roSGNode", "ContentNode")
-    count = 0
-    for each item in items
-        if item.poster_path <> invalid and item.poster_path <> ""
-            displayTitle = ""
-            if item.title <> invalid then displayTitle = item.title
-            if item.name <> invalid then displayTitle = item.name
-            if displayTitle <> ""
-                poster = content.CreateChild("ContentNode")
-                poster.title = displayTitle
-                poster.shortDescriptionLine1 = displayTitle
-                poster.hdPosterUrl = "https://image.tmdb.org/t/p/w342" + item.poster_path
-                if item.overview <> invalid then poster.description = item.overview
-
-                releaseDate = ""
-                if item.release_date <> invalid then releaseDate = item.release_date
-                if item.first_air_date <> invalid then releaseDate = item.first_air_date
-                if Len(releaseDate) >= 4 then poster.shortDescriptionLine2 = Left(releaseDate, 4)
-                count = count + 1
-            end if
-        end if
-    end for
+    content = m.task.catalogContent
+    if content = invalid then return
 
     m.grid.content = content
-    m.status.text = StrI(count) + " titles loaded from TMDB."
+    count = content.getChildCount()
     if count = 0
         m.status.text = "TMDB returned no titles with poster artwork."
     else
-        m.hasLoaded = true
+        m.status.text = StrI(count) + " titles loaded from TMDB."
     end if
+    m.hasLoaded = true
 end sub
 
 sub onErrorMessage()
