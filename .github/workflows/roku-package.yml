@@ -22,9 +22,11 @@ jobs:
           test -f roku/components/HomeScene.brs
           test -f roku/components/PlayerScreen.xml
           test -f roku/components/PlayerScreen.brs
+          test -f roku/components/ProviderAppScreen.xml
+          test -f roku/components/ProviderAppScreen.brs
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
-          for path in ("roku/components/HomeScene.xml", "roku/components/PlayerScreen.xml"):
+          for path in ("roku/components/HomeScene.xml", "roku/components/PlayerScreen.xml", "roku/components/ProviderAppScreen.xml"):
               ET.parse(path)
               print(f"XML OK: {path}")
           PY
