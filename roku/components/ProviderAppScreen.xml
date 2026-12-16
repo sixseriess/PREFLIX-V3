@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="ProviderAppScreen" extends="Group" focusable="true">
+  <interface>
+    <field id="serviceTitle" type="string" />
+    <field id="serviceCategory" type="string" />
+    <field id="serviceDescription" type="string" />
+    <field id="integrationStatus" type="string" />
+    <field id="actionLabel" type="string" />
+    <field id="actionEnabled" type="boolean" />
+    <field id="actionRequested" type="boolean" alwaysNotify="true" />
+    <field id="closeRequested" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/ProviderAppScreen.brs" />
+  <children>
+    <Rectangle width="1280" height="720" color="0x070A12FF" />
+    <Rectangle width="1280" height="8" color="0x8B5CF6FF" />
+    <Label text="PREFLIX  /  APP" translation="[72,34]" width="700" height="34" font="font:SmallBoldSystemFont" color="0xA78BFAFF" />
+    <Label id="providerTitle" text="SERVICE" translation="[72,94]" width="1050" height="76" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
+    <Label id="providerCategory" text="CATEGORY" translation="[76,174]" width="800" height="32" font="font:MediumSystemFont" color="0xAAB5C6FF" />
+    <Rectangle translation="[72,236]" width="1136" height="2" color="0x273246FF" />
+    <Label text="YOUR APP SPACE" translation="[76,274]" width="600" height="34" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
+    <Label id="providerDescription" text="" translation="[76,324]" width="1060" height="82" font="font:MediumSystemFont" color="0xAAB5C6FF" />
+    <Rectangle translation="[72,430]" width="1136" height="126" color="0x111827FF" />
+    <Label text="INTEGRATION STATUS" translation="[100,452]" width="420" height="26" font="font:SmallBoldSystemFont" color="0xA78BFAFF" />
+    <Label id="providerStatus" text="" translation="[100,488]" width="1040" height="48" font="font:MediumSystemFont" color="0xDDE4F0FF" />
+    <ButtonGroup id="providerActions" translation="[72,592]" itemSpacing="12" />
+    <Label text="BACK: PREFLIX DIRECTORY" translation="[840,652]" width="360" height="28" font="font:SmallBoldSystemFont" color="0x8B5CF6FF" />
+  </children>
+</component>
