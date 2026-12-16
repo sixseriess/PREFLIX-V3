@@ -43,3 +43,8 @@ h2{font:600 21px 'Space Grotesk';letter-spacing:-.5px;margin:5px 0 0}
 .tab{min-width:54px;border:0;background:transparent;color:#777486;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 7px}
 .tab span{font-size:20px;line-height:22px}.tab small{font-size:9px;font-weight:600}.tab.active{color:#f58bba}.tab.active span{filter:drop-shadow(0 0 8px #f05269)}
 @media(min-width:600px){.app-shell{padding-left:28px;padding-right:28px}.platform-list{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{padding-top:48px}.bottom-nav{border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+
+
+/* Subtle, lightweight winter snowfall overlay */
+.snowfall{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.72;mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
