@@ -183,11 +183,13 @@ sub init()
         button.downFocusTarget = "catalogButtons"
         m.regionButtons.appendChild(button)
     end for
-    for each category in m.categories
+    navLabels = ["MOVIES", "ANIME", "MANGA", "LIVE TV", "PAID", "APPS"]
+    for categoryIndex = 0 to m.categories.count() - 1
+        category = m.categories[categoryIndex]
         button = CreateObject("roSGNode", "NavButton")
-        button.text = category.title
-        button.minWidth = 105
-        button.maxWidth = 125
+        button.text = navLabels[categoryIndex]
+        button.minWidth = 88
+        button.maxWidth = 102
         button.height = 44
         button.downFocusTarget = "serviceButtons"
         m.categoryButtons.appendChild(button)
