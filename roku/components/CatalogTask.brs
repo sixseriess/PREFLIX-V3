@@ -107,9 +107,8 @@ end function
 
 sub loadCatalog()
     ' Snapshot the minimum input fields before doing network work.
-    inputs = m.top.GetFields()
-    apiKey = inputs.apiKey.Trim()
-    mode = LCase(inputs.mode.Trim())
+    apiKey = m.top.apiKey.Trim()
+    mode = LCase(m.top.mode.Trim())
 
     if apiKey = "" or apiKey = "YOUR_TMDB_API_KEY"
         m.top.errorMessage = "TMDB key is missing from this package. Check the TMDB_API_KEY Actions secret."

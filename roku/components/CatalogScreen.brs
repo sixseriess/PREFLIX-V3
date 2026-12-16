@@ -12,6 +12,7 @@ sub init()
     for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED", "BACK"]
         button = CreateObject("roSGNode", "NavButton")
         button.text = modeName
+        if modeName = "BACK" then button.actionName = "closeCatalog"
         button.minWidth = 145
         button.maxWidth = 185
         button.height = 48
