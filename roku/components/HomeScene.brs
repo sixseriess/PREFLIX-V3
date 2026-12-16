@@ -16,7 +16,6 @@ sub init()
         button.minWidth = 190
         button.maxWidth = 210
         button.height = 86
-        button.id = service.id
         m.buttons.appendChild(button)
     end for
 
