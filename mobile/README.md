@@ -22,3 +22,15 @@ An iOS archive can only be built on macOS with Xcode. To export an installable, 
 
 - Mobile opens third-party services in the system browser for compatibility. It does not bypass DRM, subscriptions, regional limits, or provider restrictions.
 - The mobile app is intentionally separate from the Electron Windows build.
+
+## Signed iPhone IPA through GitHub Actions
+
+The iOS workflow is included, but GitHub cannot produce an installable signed IPA until the repository has the following Actions secrets configured:
+
+- `IOS_CERTIFICATE_BASE64`: base64-encoded Apple Distribution `.p12` certificate.
+- `IOS_CERTIFICATE_PASSWORD`: password used to export that `.p12`.
+- `IOS_PROVISION_PROFILE_BASE64`: base64-encoded Ad Hoc provisioning profile matching the app ID and distribution certificate.
+- `IOS_TEAM_ID`: Apple Developer Team ID.
+- `IOS_BUNDLE_ID` (optional): bundle identifier; defaults to `com.preflix.mobile`.
+
+These signing assets require an Apple Developer account and must match one another. After the secrets are configured, run **PREFLIX iOS IPA** from the repository's Actions tab. The resulting IPA is uploaded as a workflow artifact. This is separate from App Store submission and does not automatically install the app on an iPhone.
