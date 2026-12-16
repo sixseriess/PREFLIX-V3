@@ -5,13 +5,27 @@ end sub
 function requestCatalog(endpoint as String, apiKey as String) as Object
     url = endpoint + "?api_key=" + apiKey + "&language=en-US&page=1"
     transfer = CreateObject("roUrlTransfer")
+    port = CreateObject("roMessagePort")
     transfer.SetUrl(url)
     transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     transfer.InitClientCertificates()
+    transfer.SetMessagePort(port)
     transfer.AddHeader("Accept", "application/json")
-    transfer.SetConnectionTimeout(15000)
+    transfer.SetConnectionTimeout(10000)
 
-    response = transfer.GetToString()
+    ' Run the HTTP request asynchronously and cap the wait. A slow TMDB
+    ' response must never leave Discover waiting forever.
+    if not transfer.AsyncGetToString()
+        return { results: invalid, error: "Roku could not start the TMDB request. Check the device internet connection." }
+    end if
+
+    event = wait(20000, port)
+    if event = invalid
+        transfer.AsyncCancel()
+        return { results: invalid, error: "TMDB timed out after 20 seconds. Check Roku internet/DNS, then try another category." }
+    end if
+
+    response = event.GetString()
     responseCode = transfer.GetResponseCode()
 
     if response = invalid or response = ""
