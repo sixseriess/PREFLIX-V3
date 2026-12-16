@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="PlayerScreen" extends="Group">
+  <interface>
+    <field id="streamUrl" type="string" />
+    <field id="streamFormat" type="string" />
+    <field id="streamTitle" type="string" />
+    <field id="closeRequested" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/PlayerScreen.brs" />
+  <children>
+    <Rectangle width="1280" height="720" color="0x05070CFF" />
+    <Label id="playerTitle" text="PREFLIX PLAYER" translation="[72,32]" width="1000" height="56" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
+    <Video id="video" translation="[72,112]" width="1136" height="520" />
+    <Label id="playerStatus" text="Preparing stream..." translation="[72,646]" width="1000" height="32" font="font:SmallSystemFont" color="0xAAB5C6FF" />
+    <Label text="BACK: RETURN TO DIRECTORY" translation="[900,646]" width="310" height="32" font="font:SmallBoldSystemFont" color="0x8B5CF6FF" />
+  </children>
+</component>
