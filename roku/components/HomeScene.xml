@@ -18,7 +18,8 @@
     <ButtonGroup id="categoryButtons" translation="[72,254]" itemSpacing="8" />
     <Rectangle translation="[72,344]" width="1136" height="2" color="0x273246FF" />
     <Label id="sectionTitle" text="FEATURED SERVICES" translation="[72,364]" width="800" height="42" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
-    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,406]" width="1050" height="28" font="font:SmallSystemFont" color="0x8997ABFF" />
+    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,406]" width="700" height="28" font="font:SmallSystemFont" color="0x8997ABFF" />
+    <ButtonGroup id="pageButtons" translation="[820,394]" itemSpacing="8" />
     <ButtonGroup id="serviceButtons" translation="[72,450]" itemSpacing="12" />
     <Rectangle translation="[72,548]" width="1136" height="2" color="0x273246FF" />
     <Label id="detailTitle" text="SELECT A SERVICE" translation="[72,566]" width="800" height="32" font="font:MediumBoldSystemFont" color="0xF7F8FCFF" />
