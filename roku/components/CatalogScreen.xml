@@ -3,6 +3,7 @@
   <interface>
     <field id="closeRequested" type="boolean" alwaysNotify="true" />
   </interface>
+  <script type="text/brightscript" uri="pkg:/source/CatalogConfig.brs" />
   <script type="text/brightscript" uri="pkg:/components/CatalogScreen.brs" />
   <children>
     <Rectangle width="1280" height="720" color="0x070A13FF" />
