@@ -186,9 +186,9 @@ sub init()
     for each category in m.categories
         button = CreateObject("roSGNode", "NavButton")
         button.text = category.title
-        button.minWidth = 145
-        button.maxWidth = 165
-        button.height = 54
+        button.minWidth = 105
+        button.maxWidth = 125
+        button.height = 44
         button.downFocusTarget = "serviceButtons"
         m.categoryButtons.appendChild(button)
     end for
@@ -214,7 +214,7 @@ sub init()
     m.regionButtons.buttonSelected = 0
     m.categoryButtons.buttonSelected = 0
     showCategory(0)
-    m.regionButtons.setFocus(true)
+    m.categoryButtons.setFocus(true)
 end sub
 
 sub onCatalogSelected()
