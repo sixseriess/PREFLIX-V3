@@ -57,6 +57,9 @@ sub init()
     m.detailTitle = m.top.findNode("detailTitle")
     m.detailText = m.top.findNode("detailText")
     m.actionButtons = m.top.findNode("actionButtons")
+    m.pageButtons = m.top.findNode("pageButtons")
+    m.pageIndex = 0
+    m.pageSize = 4
     m.playerScreen = m.top.findNode("playerScreen")
     m.selectedService = invalid
 
@@ -67,6 +70,19 @@ sub init()
     actionButton.height = 64
     m.actionButtons.appendChild(actionButton)
     m.actionButtons.buttonSelected = 0
+
+    previousButton = CreateObject("roSGNode", "Button")
+    previousButton.text = "PREVIOUS"
+    previousButton.minWidth = 130
+    previousButton.maxWidth = 150
+    previousButton.height = 44
+    m.pageButtons.appendChild(previousButton)
+    nextButton = CreateObject("roSGNode", "Button")
+    nextButton.text = "NEXT"
+    nextButton.minWidth = 100
+    nextButton.maxWidth = 120
+    nextButton.height = 44
+    m.pageButtons.appendChild(nextButton)
 
     for each region in m.regions
         button = CreateObject("roSGNode", "Button")
@@ -89,6 +105,7 @@ sub init()
     m.categoryButtons.observeField("buttonSelected", "onCategorySelected")
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
     m.actionButtons.observeField("buttonSelected", "onActionSelected")
+    m.pageButtons.observeField("buttonSelected", "onPageSelected")
     m.playerScreen.observeField("closeRequested", "onPlayerClosed")
     m.searchBox.observeField("text", "onSearchChanged")
     m.regionButtons.buttonSelected = 0
@@ -129,6 +146,7 @@ function serviceAvailable(service as Object) as Boolean
 end function
 
 sub onSearchChanged()
+    m.pageIndex = 0
     query = LCase(Trim(m.searchBox.text))
     if query = ""
         showCategory(m.activeCategory)
@@ -152,6 +170,7 @@ sub onSearchChanged()
 end sub
 
 sub showCategory(index)
+    m.pageIndex = 0
     category = m.categories[index]
     m.visibleServices = []
     for each service in category.services
@@ -176,7 +195,16 @@ sub renderServices()
         m.sectionHint.text = "No matches in this region. Try another category or search."
         return
     end if
-    for each service in m.visibleServices
+
+    pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
+    if m.pageIndex >= pageCount then m.pageIndex = pageCount - 1
+    if m.pageIndex < 0 then m.pageIndex = 0
+    firstIndex = m.pageIndex * m.pageSize
+    lastIndex = firstIndex + m.pageSize - 1
+    if lastIndex >= m.visibleServices.count() then lastIndex = m.visibleServices.count() - 1
+
+    for index = firstIndex to lastIndex
+        service = m.visibleServices[index]
         button = CreateObject("roSGNode", "Button")
         button.text = service.title
         button.minWidth = 190
@@ -184,6 +212,18 @@ sub renderServices()
         button.height = 76
         m.serviceButtons.appendChild(button)
     end for
+
+    m.sectionHint.text = StrI(m.visibleServices.count()) + " services  •  page " + StrI(m.pageIndex + 1) + " of " + StrI(pageCount) + "  •  " + m.activeRegion
+end sub
+
+sub onPageSelected()
+    if m.pageButtons.buttonSelected = 0
+        m.pageIndex = m.pageIndex - 1
+    else
+        m.pageIndex = m.pageIndex + 1
+    end if
+    renderServices()
+    m.serviceButtons.setFocus(true)
 end sub
 
 sub clearServiceButtons()
@@ -193,7 +233,7 @@ sub clearServiceButtons()
 end sub
 
 sub onServiceSelected()
-    index = m.serviceButtons.buttonSelected
+    index = (m.pageIndex * m.pageSize) + m.serviceButtons.buttonSelected
     if index < 0 or index >= m.visibleServices.count() then return
     service = m.visibleServices[index]
     m.selectedService = service
@@ -255,6 +295,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return true
     else if key = "right" and m.serviceButtons.hasFocus()
         m.actionButtons.setFocus(true)
+    else if key = "left" and m.serviceButtons.hasFocus()
+        m.pageButtons.setFocus(true)
+        return true
+    else if key = "right" and m.pageButtons.hasFocus()
+        m.serviceButtons.setFocus(true)
+        return true
         return true
     else if key = "left" and m.actionButtons.hasFocus()
         m.serviceButtons.setFocus(true)
