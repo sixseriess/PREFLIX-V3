@@ -10,8 +10,10 @@
     <Rectangle translation="[0,0]" width="1280" height="5" color="0xD84A43FF" />
     <Label text="PREFLIX" translation="[54,24]" width="220" height="62" font="font:LargeBoldSystemFont" color="0xFFF3E7FF" />
     <Label text="ON ROKU" translation="[60,78]" width="110" height="20" font="font:SmallBoldSystemFont" color="0xE9B7AFFF" />
+    <ButtonGroup id="regionButtons" visible="false" />
     <ButtonGroup id="categoryButtons" translation="[300,34]" layoutDirection="horiz" itemSpacing="8" />
     <ButtonGroup id="catalogButtons" translation="[1050,34]" layoutDirection="horiz" itemSpacing="8" />
+    <TextEditBox id="searchBox" translation="[850,112]" width="350" height="42" hintText="Search channels and apps..." />
     <Label text="PREFLIX ORIGINALS  •  YOUR ENTERTAINMENT HUB" translation="[68,118]" width="720" height="24" font="font:SmallBoldSystemFont" color="0xF0C778FF" />
     <Rectangle translation="[52,150]" width="1176" height="206" color="0x182A3BFF" />
     <Rectangle translation="[52,150]" width="1176" height="206" color="0x24394A88" />
