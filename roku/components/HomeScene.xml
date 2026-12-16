@@ -8,18 +8,21 @@
     <Rectangle width="1280" height="720" color="0x080B12FF" />
     <Rectangle width="1280" height="6" color="0x8B5CF6FF" />
     <Rectangle width="14" height="720" color="0x8B5CF6FF" />
-    <Label text="PREFLIX" translation="[68,28]" width="460" height="68" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
-    <Label text="YOUR BIG-SCREEN STREAMING DIRECTORY" translation="[72,88]" width="700" height="28" font="font:SmallSystemFont" color="0x9BA7BAFF" />
-    <Label text="SEARCH THE DIRECTORY" translation="[72,132]" width="350" height="28" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <TextEditBox id="searchBox" translation="[72,160]" width="520" height="54" hintText="Search services..." />
-    <Label text="BROWSE CATEGORIES" translation="[72,230]" width="500" height="30" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <ButtonGroup id="categoryButtons" translation="[72,264]" itemSpacing="10" />
-    <Rectangle translation="[72,354]" width="1136" height="2" color="0x273246FF" />
-    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[72,376]" width="800" height="42" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
-    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,418]" width="1050" height="30" font="font:SmallSystemFont" color="0x8997ABFF" />
-    <ButtonGroup id="serviceButtons" translation="[72,466]" itemSpacing="14" />
-    <Label id="status" text="Use the remote to browse. Select an official Roku app to launch it." translation="[72,582]" width="1120" height="38" font="font:SmallSystemFont" color="0xAAB5C6FF" />
-    <Label text="Official services and Roku-compatible destinations • Availability varies by region" translation="[72,632]" width="1120" height="28" font="font:SmallSystemFont" color="0x77869CFF" />
-    <Label text="PREFLIX TV" translation="[72,674]" width="400" height="24" font="font:SmallSystemFont" color="0x59677CFF" />
+    <Label text="PREFLIX" translation="[68,24]" width="460" height="68" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
+    <Label text="THE STREAMING DIRECTORY FOR YOUR BIG SCREEN" translation="[72,84]" width="760" height="28" font="font:SmallSystemFont" color="0x9BA7BAFF" />
+    <Label text="REGION" translation="[72,124]" width="150" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
+    <ButtonGroup id="regionButtons" translation="[72,150]" itemSpacing="8" />
+    <Label text="SEARCH" translation="[690,124]" width="160" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
+    <TextEditBox id="searchBox" translation="[690,150]" width="500" height="52" hintText="Find a service..." />
+    <Label text="BROWSE CATEGORIES" translation="[72,222]" width="500" height="28" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
+    <ButtonGroup id="categoryButtons" translation="[72,254]" itemSpacing="8" />
+    <Rectangle translation="[72,344]" width="1136" height="2" color="0x273246FF" />
+    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[72,364]" width="800" height="42" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
+    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,406]" width="1050" height="28" font="font:SmallSystemFont" color="0x8997ABFF" />
+    <ButtonGroup id="serviceButtons" translation="[72,450]" itemSpacing="12" />
+    <Rectangle translation="[72,548]" width="1136" height="2" color="0x273246FF" />
+    <Label id="detailTitle" text="SELECT A SERVICE" translation="[72,566]" width="800" height="32" font="font:MediumBoldSystemFont" color="0xF7F8FCFF" />
+    <Label id="detailText" text="Service details and Roku availability will appear here." translation="[72,600]" width="1120" height="48" font="font:SmallSystemFont" color="0xAAB5C6FF" />
+    <Label text="PREFLIX TV  •  DIRECTORY + OFFICIAL ROKU APP LAUNCH" translation="[72,674]" width="800" height="24" font="font:SmallSystemFont" color="0x59677CFF" />
   </children>
 </component>
