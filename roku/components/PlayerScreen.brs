@@ -10,9 +10,10 @@ end sub
 
 sub onStreamChanged()
     streamUrl = m.top.streamUrl
-    if streamUrl = invalid or Trim(streamUrl) = "" then return
+    if streamUrl = invalid then return
+    if streamUrl.Trim() = "" then return
 
-    streamFormat = LCase(Trim(m.top.streamFormat))
+    streamFormat = LCase(m.top.streamFormat.Trim())
     if streamFormat <> "hls" and streamFormat <> "dash" and streamFormat <> "mp4" and streamFormat <> "mkv" and streamFormat <> "ism"
         m.playerStatus.text = "Unsupported stream format. Use HLS, DASH, MP4, MKV or ISM."
         return

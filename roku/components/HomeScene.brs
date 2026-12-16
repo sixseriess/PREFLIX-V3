@@ -269,7 +269,7 @@ sub onSearchChanged()
     m.detailTitle.text = "SELECT A SERVICE"
     m.detailText.text = "Choose a listing to see details and whether it can launch as a Roku channel."
     m.pageIndex = 0
-    query = LCase(Trim(m.searchBox.text))
+    query = LCase(m.searchBox.text.Trim())
     if query = ""
         showCategory(m.activeCategory)
         return
