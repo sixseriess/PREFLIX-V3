@@ -5,35 +5,34 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x070A13FF" />
-    <Rectangle width="1280" height="5" color="0x9B6BFFFF" />
-    <Rectangle translation="[0,5]" width="1280" height="715" color="0x0A1020FF" />
-    <Rectangle translation="[0,5]" width="1280" height="715" color="0x0A1020FF" />
-    <Rectangle translation="[30,22]" width="1220" height="166" color="0x111B30FF" />
-    <Rectangle translation="[30,22]" width="6" height="166" color="0xA879FFFF" />
-    <Rectangle translation="[42,35]" width="4" height="36" color="0xA879FFFF" />
-    <Label text="PREFLIX" translation="[62,28]" width="420" height="56" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-    <Label text="YOUR BIG-SCREEN ENTERTAINMENT HUB" translation="[64,82]" width="650" height="26" font="font:SmallBoldSystemFont" color="0xAEBCE0FF" />
-    <Label text="DISCOVER  •  SEARCH  •  WATCH" translation="[64,111]" width="520" height="24" font="font:SmallSystemFont" color="0x8E9CB8FF" />
-    <Rectangle translation="[650,40]" width="1" height="112" color="0x34415AFF" />
-    <Label text="YOUR REGION" translation="[684,48]" width="180" height="22" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <ButtonGroup id="regionButtons" translation="[680,78]" layoutDirection="horiz" itemSpacing="8" />
-    <ButtonGroup id="catalogButtons" translation="[450,126]" layoutDirection="horiz" itemSpacing="8" />
-    <Label text="FIND SOMETHING TO WATCH" translation="[72,205]" width="470" height="22" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
-    <TextEditBox id="searchBox" translation="[72,232]" width="1136" height="48" hintText="Search services, channels and categories..." />
-    <Label text="BROWSE BY CATEGORY" translation="[72,300]" width="500" height="28" font="font:MediumBoldSystemFont" color="0xF4F6FFFF" />
-    <ButtonGroup id="categoryButtons" translation="[72,334]" layoutDirection="horiz" itemSpacing="8" />
-    <Rectangle translation="[60,420]" width="1160" height="166" color="0x111A2BFF" />
-    <Rectangle translation="[60,420]" width="1160" height="3" color="0x39466AFF" />
-    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[82,433]" width="660" height="34" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="sectionHint" text="Choose a category or search the directory." translation="[82,468]" width="680" height="24" font="font:SmallSystemFont" color="0x9BAAC4FF" />
-    <ButtonGroup id="pageButtons" translation="[850,452]" layoutDirection="horiz" itemSpacing="8" />
-    <ButtonGroup id="serviceButtons" translation="[78,500]" layoutDirection="horiz" itemSpacing="12" />
-    <Rectangle translation="[60,604]" width="1160" height="2" color="0x2C3850FF" />
-    <Label id="detailTitle" text="PICK A SERVICE" translation="[72,620]" width="760" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="detailText" text="Service details and playback availability will appear here." translation="[72,651]" width="850" height="42" font="font:SmallSystemFont" color="0xAAB7CCFF" />
-    <ButtonGroup id="actionButtons" translation="[970,632]" layoutDirection="horiz" itemSpacing="8" />
-    <Label text="PREFLIX  /  MADE FOR THE BIG SCREEN" translation="[72,696]" width="680" height="18" font="font:SmallSystemFont" color="0x64728DFF" />
+    <Rectangle width="1280" height="720" color="0x07130FFF" />
+    <Rectangle width="1280" height="6" color="0xC83D4BFF" />
+    <Rectangle translation="[0,6]" width="1280" height="714" color="0x0B1D17FF" />
+    <Rectangle translation="[30,20]" width="1220" height="126" color="0x142B21FF" />
+    <Rectangle translation="[30,20]" width="7" height="126" color="0xD64A55FF" />
+    <Label text="❄  PREFLIX" translation="[60,32]" width="460" height="58" font="font:LargeBoldSystemFont" color="0xFFF8E9FF" />
+    <Label text="YOUR HOLIDAY MOVIE NIGHT STARTS HERE" translation="[64,88]" width="600" height="24" font="font:SmallBoldSystemFont" color="0xD8E6D8FF" />
+    <Label text="MERRY & BRIGHT  •  DISCOVER  •  WATCH" translation="[64,116]" width="610" height="20" font="font:SmallSystemFont" color="0xE8C77DFF" />
+    <Rectangle translation="[700,38]" width="1" height="90" color="0x496354FF" />
+    <Label text="YOUR REGION" translation="[728,42]" width="170" height="22" font="font:SmallBoldSystemFont" color="0xE8C77DFF" />
+    <ButtonGroup id="regionButtons" translation="[724,70]" layoutDirection="horiz" itemSpacing="8" />
+    <ButtonGroup id="catalogButtons" translation="[1050,70]" layoutDirection="horiz" itemSpacing="8" />
+    <Label text="FIND YOUR NEXT FAVORITE" translation="[64,166]" width="470" height="24" font="font:SmallBoldSystemFont" color="0xE8C77DFF" />
+    <TextEditBox id="searchBox" translation="[64,194]" width="1152" height="48" hintText="Search services, channels and categories..." />
+    <Label text="BROWSE BY CATEGORY" translation="[64,262]" width="500" height="30" font="font:MediumBoldSystemFont" color="0xFFF8E9FF" />
+    <Label text="PICK A SHELF" translation="[1000,268]" width="210" height="22" font="font:SmallBoldSystemFont" color="0xA9C7B0FF" horizAlign="right" />
+    <ButtonGroup id="categoryButtons" translation="[64,298]" layoutDirection="horiz" itemSpacing="8" />
+    <Rectangle translation="[48,374]" width="1184" height="178" color="0x142B21FF" />
+    <Rectangle translation="[48,374]" width="1184" height="4" color="0xC83D4BFF" />
+    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[72,392]" width="660" height="34" font="font:MediumBoldSystemFont" color="0xFFF8E9FF" />
+    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,428]" width="720" height="24" font="font:SmallSystemFont" color="0xB8CCBDFF" />
+    <ButtonGroup id="pageButtons" translation="[880,414]" layoutDirection="horiz" itemSpacing="8" />
+    <ButtonGroup id="serviceButtons" translation="[72,466]" layoutDirection="horiz" itemSpacing="12" />
+    <Rectangle translation="[48,572]" width="1184" height="2" color="0x355344FF" />
+    <Label id="detailTitle" text="CHOOSE A SERVICE" translation="[64,590]" width="790" height="30" font="font:MediumBoldSystemFont" color="0xFFF8E9FF" />
+    <Label id="detailText" text="Service details and playback availability will appear here." translation="[64,624]" width="860" height="48" font="font:SmallSystemFont" color="0xB8CCBDFF" />
+    <ButtonGroup id="actionButtons" translation="[970,612]" layoutDirection="horiz" itemSpacing="8" />
+    <Label text="❄  PREFLIX  •  MADE FOR COZY NIGHTS IN  ❄" translation="[64,690]" width="700" height="18" font="font:SmallSystemFont" color="0xD7B96FFF" />
     <ProviderAppScreen id="providerScreen" visible="false" />
     <CatalogScreen id="catalogScreen" visible="false" />
     <PlayerScreen id="playerScreen" visible="false" />
