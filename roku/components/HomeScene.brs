@@ -421,7 +421,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if key = "down" and m.regionButtons.isInFocusChain()
-        m.searchBox.setFocus(true)
+        m.catalogButtons.setFocus(true)
         return true
     else if key = "up" and m.searchBox.isInFocusChain()
         m.regionButtons.setFocus(true)
