@@ -180,7 +180,7 @@ sub init()
         button.minWidth = 150
         button.maxWidth = 170
         button.height = 48
-        button.downFocusTarget = "searchBox"
+        button.downFocusTarget = "catalogButtons"
         m.regionButtons.appendChild(button)
     end for
     for each category in m.categories
@@ -198,6 +198,7 @@ sub init()
     catalogButton.minWidth = 170
     catalogButton.maxWidth = 190
     catalogButton.height = 48
+    catalogButton.downFocusTarget = "searchBox"
     m.catalogButtons.appendChild(catalogButton)
 
     m.regionButtons.observeField("buttonSelected", "onRegionSelected")
