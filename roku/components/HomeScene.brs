@@ -56,6 +56,17 @@ sub init()
     m.sectionHint = m.top.findNode("sectionHint")
     m.detailTitle = m.top.findNode("detailTitle")
     m.detailText = m.top.findNode("detailText")
+    m.actionButtons = m.top.findNode("actionButtons")
+    m.playerScreen = m.top.findNode("playerScreen")
+    m.selectedService = invalid
+
+    actionButton = CreateObject("roSGNode", "Button")
+    actionButton.text = "OPEN / PLAY"
+    actionButton.minWidth = 210
+    actionButton.maxWidth = 230
+    actionButton.height = 64
+    m.actionButtons.appendChild(actionButton)
+    m.actionButtons.buttonSelected = 0
 
     for each region in m.regions
         button = CreateObject("roSGNode", "Button")
@@ -77,6 +88,8 @@ sub init()
     m.regionButtons.observeField("buttonSelected", "onRegionSelected")
     m.categoryButtons.observeField("buttonSelected", "onCategorySelected")
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
+    m.actionButtons.observeField("buttonSelected", "onActionSelected")
+    m.playerScreen.observeField("closeRequested", "onPlayerClosed")
     m.searchBox.observeField("text", "onSearchChanged")
     m.regionButtons.buttonSelected = 0
     m.categoryButtons.buttonSelected = 0
@@ -127,6 +140,8 @@ sub onSearchChanged()
             if serviceAvailable(service) and Instr(1, LCase(service.title + " " + service.detail + " " + category.title), query) > 0
                 entry = { title: service.title, detail: service.detail, category: category.title }
                 if service.DoesExist("appId") then entry.appId = service.appId
+                if service.DoesExist("streamUrl") then entry.streamUrl = service.streamUrl
+                if service.DoesExist("streamFormat") then entry.streamFormat = service.streamFormat
                 m.visibleServices.Push(entry)
             end if
         end for
@@ -143,6 +158,8 @@ sub showCategory(index)
         if serviceAvailable(service)
             entry = { title: service.title, detail: service.detail, category: category.title }
             if service.DoesExist("appId") then entry.appId = service.appId
+            if service.DoesExist("streamUrl") then entry.streamUrl = service.streamUrl
+            if service.DoesExist("streamFormat") then entry.streamFormat = service.streamFormat
             m.visibleServices.Push(entry)
         end if
     end for
@@ -179,14 +196,39 @@ sub onServiceSelected()
     index = m.serviceButtons.buttonSelected
     if index < 0 or index >= m.visibleServices.count() then return
     service = m.visibleServices[index]
+    m.selectedService = service
     m.detailTitle.text = service.title + "  •  " + service.category
     m.detailText.text = service.detail
-    if service.DoesExist("appId")
-        m.detailText.text = m.detailText.text + "  Press OK again to launch the installed Roku app."
-        m.top.launchAppId = service.appId
+    if service.DoesExist("streamUrl")
+        m.detailText.text = m.detailText.text + "  Select OPEN / PLAY to start this compatible stream."
+    else if service.DoesExist("appId")
+        m.detailText.text = m.detailText.text + "  Select OPEN / PLAY to launch its Roku channel."
     else
-        m.detailText.text = m.detailText.text + "  No verified direct Roku launch is configured."
+        m.detailText.text = m.detailText.text + "  No direct Roku playback or verified app launch is configured yet."
     end if
+end sub
+
+sub onActionSelected()
+    if m.selectedService = invalid then
+        m.detailText.text = "Select a service first."
+        return
+    end if
+
+    if m.selectedService.DoesExist("streamUrl")
+        streamFormat = "hls"
+        if m.selectedService.DoesExist("streamFormat") then streamFormat = m.selectedService.streamFormat
+        m.playerScreen.streamTitle = m.selectedService.title
+        m.playerScreen.streamFormat = streamFormat
+        m.playerScreen.streamUrl = m.selectedService.streamUrl
+    else if m.selectedService.DoesExist("appId")
+        m.top.launchAppId = m.selectedService.appId
+    else
+        m.detailText.text = "This listing is directory-only right now. It needs an official Roku channel or a provider-authorized HLS/DASH/MP4 stream before playback can be enabled."
+    end if
+end sub
+
+sub onPlayerClosed()
+    m.serviceButtons.setFocus(true)
 end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
@@ -210,6 +252,15 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
     else if key = "up" and m.serviceButtons.hasFocus()
         m.categoryButtons.setFocus(true)
+        return true
+    else if key = "right" and m.serviceButtons.hasFocus()
+        m.actionButtons.setFocus(true)
+        return true
+    else if key = "left" and m.actionButtons.hasFocus()
+        m.serviceButtons.setFocus(true)
+        return true
+    else if key = "up" and m.actionButtons.hasFocus()
+        m.serviceButtons.setFocus(true)
         return true
     end if
     return false
