@@ -70,3 +70,17 @@ sub onServiceSelected()
     m.status.text = "Opening " + app.title + "..."
     m.top.launchAppId = app.id
 end sub
+
+function onKeyEvent(key as String, press as Boolean) as Boolean
+    if not press then return false
+    if key = "down" and m.categoryButtons.hasFocus()
+        if m.serviceButtons.getChildCount() > 0
+            m.serviceButtons.setFocus(true)
+            return true
+        end if
+    else if key = "up" and m.serviceButtons.hasFocus()
+        m.categoryButtons.setFocus(true)
+        return true
+    end if
+    return false
+end function
