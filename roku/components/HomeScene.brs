@@ -146,6 +146,9 @@ function serviceAvailable(service as Object) as Boolean
 end function
 
 sub onSearchChanged()
+    m.selectedService = invalid
+    m.detailTitle.text = "SELECT A SERVICE"
+    m.detailText.text = "Choose a listing to see details and whether it can launch as a Roku channel."
     m.pageIndex = 0
     query = LCase(Trim(m.searchBox.text))
     if query = ""
@@ -170,6 +173,7 @@ sub onSearchChanged()
 end sub
 
 sub showCategory(index)
+    m.selectedService = invalid
     m.pageIndex = 0
     category = m.categories[index]
     m.visibleServices = []
@@ -212,18 +216,22 @@ sub renderServices()
         button.height = 76
         m.serviceButtons.appendChild(button)
     end for
+    m.serviceButtons.buttonSelected = 0
 
     m.sectionHint.text = StrI(m.visibleServices.count()) + " services  •  page " + StrI(m.pageIndex + 1) + " of " + StrI(pageCount) + "  •  " + m.activeRegion
 end sub
 
 sub onPageSelected()
-    if m.pageButtons.buttonSelected = 0
-        m.pageIndex = m.pageIndex - 1
+    selectedPageButton = m.pageButtons.buttonSelected
+    m.pageButtons.buttonSelected = 0
+    pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
+    if selectedPageButton = 0
+        if m.pageIndex > 0 then m.pageIndex = m.pageIndex - 1
     else
-        m.pageIndex = m.pageIndex + 1
+        if m.pageIndex < pageCount - 1 then m.pageIndex = m.pageIndex + 1
     end if
     renderServices()
-    m.serviceButtons.setFocus(true)
+    if m.serviceButtons.getChildCount() > 0 then m.serviceButtons.setFocus(true)
 end sub
 
 sub clearServiceButtons()
@@ -295,12 +303,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return true
     else if key = "right" and m.serviceButtons.hasFocus()
         m.actionButtons.setFocus(true)
+        return true
     else if key = "left" and m.serviceButtons.hasFocus()
         m.pageButtons.setFocus(true)
         return true
     else if key = "right" and m.pageButtons.hasFocus()
         m.serviceButtons.setFocus(true)
-        return true
         return true
     else if key = "left" and m.actionButtons.hasFocus()
         m.serviceButtons.setFocus(true)
