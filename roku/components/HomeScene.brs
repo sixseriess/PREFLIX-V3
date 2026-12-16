@@ -105,7 +105,6 @@ sub init()
     m.categoryButtons.observeField("buttonSelected", "onCategorySelected")
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
     m.actionButtons.observeField("buttonSelected", "onActionSelected")
-    m.pageButtons.observeField("buttonSelected", "onPageSelected")
     m.playerScreen.observeField("closeRequested", "onPlayerClosed")
     m.searchBox.observeField("text", "onSearchChanged")
     m.regionButtons.buttonSelected = 0
@@ -221,19 +220,6 @@ sub renderServices()
     m.sectionHint.text = StrI(m.visibleServices.count()) + " services  •  page " + StrI(m.pageIndex + 1) + " of " + StrI(pageCount) + "  •  " + m.activeRegion
 end sub
 
-sub onPageSelected()
-    selectedPageButton = m.pageButtons.buttonSelected
-    m.pageButtons.buttonSelected = 0
-    pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
-    if selectedPageButton = 0
-        if m.pageIndex > 0 then m.pageIndex = m.pageIndex - 1
-    else
-        if m.pageIndex < pageCount - 1 then m.pageIndex = m.pageIndex + 1
-    end if
-    renderServices()
-    if m.serviceButtons.getChildCount() > 0 then m.serviceButtons.setFocus(true)
-end sub
-
 sub clearServiceButtons()
     while m.serviceButtons.getChildCount() > 0
         m.serviceButtons.removeChild(m.serviceButtons.getChild(0))
@@ -263,6 +249,9 @@ sub onActionSelected()
     end if
 
     if m.selectedService.DoesExist("streamUrl")
+        m.playerScreen.closeRequested = false
+        m.playerScreen.visible = true
+        m.playerScreen.streamUrl = ""
         streamFormat = "hls"
         if m.selectedService.DoesExist("streamFormat") then streamFormat = m.selectedService.streamFormat
         m.playerScreen.streamTitle = m.selectedService.title
@@ -311,6 +300,16 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return true
     else if key = "right" and m.pageButtons.hasFocus()
         m.serviceButtons.setFocus(true)
+        return true
+    else if key = "OK" and m.pageButtons.hasFocus()
+        pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
+        if m.pageButtons.buttonSelected = 0
+            if m.pageIndex > 0 then m.pageIndex = m.pageIndex - 1
+        else
+            if m.pageIndex < pageCount - 1 then m.pageIndex = m.pageIndex + 1
+        end if
+        renderServices()
+        if m.serviceButtons.getChildCount() > 0 then m.serviceButtons.setFocus(true)
         return true
     else if key = "left" and m.actionButtons.hasFocus()
         m.serviceButtons.setFocus(true)
