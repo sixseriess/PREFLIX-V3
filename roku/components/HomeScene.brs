@@ -152,6 +152,14 @@ sub init()
     m.playerScreen = m.top.findNode("playerScreen")
     m.providerScreen = m.top.findNode("providerScreen")
     m.selectedService = invalid
+    m.homeTask = m.top.findNode("homeCatalogTask")
+    m.homeGrid = m.top.findNode("homePosterGrid")
+    m.homeStatus = m.top.findNode("homeCatalogStatus")
+    m.homeTask.observeField("results", "onHomeResults")
+    m.homeTask.observeField("errorMessage", "onHomeError")
+    m.homeTask.apiKey = getCatalogApiKey()
+    m.homeTask.mode = "home"
+    m.homeTask.control = "RUN"
 
     actionButton = CreateObject("roSGNode", "NavButton")
     actionButton.text = "OPEN / PLAY"
@@ -485,3 +493,37 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
     return false
 end function
+sub onHomeResults()
+    items = m.homeTask.results
+    root = CreateObject("roSGNode", "ContentNode")
+    kinds = ["TRENDING NOW", "POPULAR MOVIES", "POPULAR TV SHOWS"]
+    for k = 0 to 2
+        section = root.CreateChild("ContentNode")
+        section.contentType = "SECTION"
+        section.title = kinds[k]
+        for each item in items
+            include = false
+            if k = 0 then include = true
+            if k = 1 and item.home_type = "movie" then include = true
+            if k = 2 and item.home_type = "tv" then include = true
+            if include and item.poster_path <> invalid and item.poster_path <> ""
+                poster = section.CreateChild("ContentNode")
+                if item.title <> invalid then poster.title = item.title
+                if item.name <> invalid then poster.title = item.name
+                poster.shortDescriptionLine1 = poster.title
+                poster.hdPosterUrl = "https://image.tmdb.org/t/p/w342" + item.poster_path
+                if item.overview <> invalid then poster.description = item.overview
+                if item.release_date <> invalid then poster.shortDescriptionLine2 = Left(item.release_date, 4)
+                if item.first_air_date <> invalid then poster.shortDescriptionLine2 = Left(item.first_air_date, 4)
+            end if
+        end for
+    end for
+    m.homeGrid.content = root
+    m.homeStatus.text = "TRENDING  •  POPULAR MOVIES  •  POPULAR TV"
+end sub
+
+sub onHomeError()
+    if m.homeTask.errorMessage <> invalid and m.homeTask.errorMessage <> ""
+        m.homeStatus.text = m.homeTask.errorMessage
+    end if
+end sub
