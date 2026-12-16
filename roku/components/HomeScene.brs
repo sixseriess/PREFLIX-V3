@@ -1,53 +1,70 @@
 sub init()
+    m.regions = ["CANADA", "UNITED STATES"]
     m.categories = [
         { title: "MOVIES & SHOWS", services: [
-            { title: "Tubi", detail: "Free movies and TV", appId: "41468" },
-            { title: "Pluto TV", detail: "Free live channels and on-demand", appId: "74519" },
-            { title: "Plex", detail: "Free streaming and personal media", appId: "13535" },
-            { title: "YouTube", detail: "Official video platform", appId: "837" }
+            { title: "Tubi", detail: "Free, ad-supported movies and television.", appId: "41468", region: "BOTH" },
+            { title: "Pluto TV", detail: "Free live channels and on-demand entertainment.", appId: "74519", region: "BOTH" },
+            { title: "Plex", detail: "Free streaming, live channels and your personal media.", appId: "13535", region: "BOTH" },
+            { title: "The Roku Channel", detail: "Free and subscription entertainment. Availability varies by country.", region: "US" },
+            { title: "YouTube", detail: "Official videos, studios and broadcaster channels.", appId: "837", region: "BOTH" }
         ] },
         { title: "ANIME", services: [
-            { title: "Crunchyroll", detail: "Official anime streaming app" },
-            { title: "Tubi", detail: "Free anime selection", appId: "41468" },
-            { title: "YouTube", detail: "Official anime channels", appId: "837" }
+            { title: "Crunchyroll", detail: "Official anime streaming service. Install its Roku channel where available.", region: "BOTH" },
+            { title: "Tubi", detail: "Free anime selection, subject to regional catalogue.", appId: "41468", region: "BOTH" },
+            { title: "YouTube", detail: "Official anime studio and distributor channels.", appId: "837", region: "BOTH" }
         ] },
         { title: "MANGA", services: [
-            { title: "MANGA Plus", detail: "Official manga publisher service — use its supported app or website" },
-            { title: "VIZ", detail: "Official manga publisher and reading service" }
+            { title: "MANGA Plus", detail: "Official manga reading service. Reading is not supported inside this Roku channel.", region: "BOTH" },
+            { title: "VIZ", detail: "Official manga publisher and reading service; not a Roku playback app.", region: "BOTH" }
         ] },
         { title: "LIVE TV & SPORTS", services: [
-            { title: "Pluto TV", detail: "Free live channels", appId: "74519" },
-            { title: "Plex", detail: "Free live TV channels", appId: "13535" },
-            { title: "YouTube", detail: "Official sports and broadcaster channels", appId: "837" }
+            { title: "Pluto TV", detail: "Free live channels and on-demand programming.", appId: "74519", region: "BOTH" },
+            { title: "Plex", detail: "Free live TV channels and personal media.", appId: "13535", region: "BOTH" },
+            { title: "YouTube", detail: "Official sports leagues, broadcasters and highlights.", appId: "837", region: "BOTH" }
         ] },
         { title: "PAID SERVICES", services: [
-            { title: "Netflix", detail: "Subscription service — install its official Roku channel" },
-            { title: "Disney+", detail: "Subscription service — install its official Roku channel" },
-            { title: "Hulu", detail: "Subscription service — install its official Roku channel" },
-            { title: "Prime Video", detail: "Subscription service — install its official Roku channel" },
-            { title: "Apple TV+", detail: "Subscription service — install its official Roku channel" },
-            { title: "Paramount+", detail: "Subscription service — install its official Roku channel" },
-            { title: "Peacock", detail: "Subscription service — install its official Roku channel" },
-            { title: "Max", detail: "Subscription service — install its official Roku channel" }
+            { title: "Netflix", detail: "Subscription streaming. Install the official Roku channel.", region: "BOTH" },
+            { title: "Disney+", detail: "Subscription streaming. Install the official Roku channel.", region: "BOTH" },
+            { title: "Shudder", detail: "Subscription horror streaming. Check Roku channel availability in your region.", region: "BOTH" },
+            { title: "Hulu", detail: "Subscription streaming. Primarily supported in the United States.", region: "US" },
+            { title: "Viki", detail: "Asian drama and entertainment streaming. Check Roku channel availability.", region: "BOTH" },
+            { title: "Max", detail: "Subscription streaming. Availability and branding vary by region.", region: "US" },
+            { title: "Apple TV+", detail: "Subscription streaming. Install the official Apple TV channel.", region: "BOTH" },
+            { title: "Prime Video", detail: "Subscription streaming. Install the official Prime Video channel.", region: "BOTH" },
+            { title: "Paramount+", detail: "Subscription streaming. Availability varies by region.", region: "BOTH" },
+            { title: "Crunchyroll", detail: "Official anime subscription service.", region: "BOTH" },
+            { title: "MGM+", detail: "Subscription streaming. Check availability in your region.", region: "US" },
+            { title: "Peacock", detail: "Subscription streaming. Primarily supported in the United States.", region: "US" },
+            { title: "AMC+", detail: "Subscription streaming. Check availability in your region.", region: "US" }
         ] },
         { title: "APPS", services: [
-            { title: "The Roku Channel", detail: "Free and subscription entertainment" },
-            { title: "Tubi", detail: "Free movies and TV", appId: "41468" },
-            { title: "Pluto TV", detail: "Free live channels and on-demand", appId: "74519" },
-            { title: "Plex", detail: "Streaming and personal media", appId: "13535" },
-            { title: "YouTube", detail: "Video platform", appId: "837" }
+            { title: "Tubi", detail: "Official Roku channel for free movies and TV.", appId: "41468", region: "BOTH" },
+            { title: "Pluto TV", detail: "Official Roku channel for free live and on-demand TV.", appId: "74519", region: "BOTH" },
+            { title: "Plex", detail: "Official Roku channel for streaming and personal media.", appId: "13535", region: "BOTH" },
+            { title: "YouTube", detail: "Official Roku channel for video.", appId: "837", region: "BOTH" }
         ] }
     ]
 
+    m.activeRegion = "CANADA"
+    m.activeCategory = 0
+    m.visibleServices = []
+    m.regionButtons = m.top.findNode("regionButtons")
     m.categoryButtons = m.top.findNode("categoryButtons")
     m.serviceButtons = m.top.findNode("serviceButtons")
     m.searchBox = m.top.findNode("searchBox")
     m.sectionTitle = m.top.findNode("sectionTitle")
     m.sectionHint = m.top.findNode("sectionHint")
-    m.status = m.top.findNode("status")
-    m.activeCategory = 0
-    m.visibleServices = []
+    m.detailTitle = m.top.findNode("detailTitle")
+    m.detailText = m.top.findNode("detailText")
 
+    for each region in m.regions
+        button = CreateObject("roSGNode", "Button")
+        button.text = region
+        button.minWidth = 150
+        button.maxWidth = 170
+        button.height = 48
+        m.regionButtons.appendChild(button)
+    end for
     for each category in m.categories
         button = CreateObject("roSGNode", "Button")
         button.text = category.title
@@ -57,12 +74,28 @@ sub init()
         m.categoryButtons.appendChild(button)
     end for
 
+    m.regionButtons.observeField("buttonSelected", "onRegionSelected")
     m.categoryButtons.observeField("buttonSelected", "onCategorySelected")
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
     m.searchBox.observeField("text", "onSearchChanged")
-    m.categoryButtons.setFocus(true)
+    m.regionButtons.buttonSelected = 0
     m.categoryButtons.buttonSelected = 0
     showCategory(0)
+    m.regionButtons.setFocus(true)
+end sub
+
+sub onRegionSelected()
+    index = m.regionButtons.buttonSelected
+    if index = 0
+        m.activeRegion = "CANADA"
+    else
+        m.activeRegion = "UNITED STATES"
+    end if
+    if m.searchBox.text <> invalid and m.searchBox.text <> ""
+        onSearchChanged()
+    else
+        showCategory(m.activeCategory)
+    end if
 end sub
 
 sub onCategorySelected()
@@ -77,30 +110,29 @@ sub onCategorySelected()
     end if
 end sub
 
+function serviceAvailable(service as Object) as Boolean
+    if service.region = "BOTH" then return true
+    return service.region = "US" and m.activeRegion = "UNITED STATES"
+end function
+
 sub onSearchChanged()
     query = LCase(Trim(m.searchBox.text))
     if query = ""
         showCategory(m.activeCategory)
         return
     end if
-
     m.visibleServices = []
     for each category in m.categories
         for each service in category.services
-            if Instr(1, LCase(service.title + " " + service.detail + " " + category.title), query) > 0
-                entry = {
-                    title: service.title
-                    detail: service.detail
-                    category: category.title
-                }
+            if serviceAvailable(service) and Instr(1, LCase(service.title + " " + service.detail + " " + category.title), query) > 0
+                entry = { title: service.title, detail: service.detail, category: category.title }
                 if service.DoesExist("appId") then entry.appId = service.appId
                 m.visibleServices.Push(entry)
             end if
         end for
     end for
-
     m.sectionTitle.text = "SEARCH RESULTS"
-    m.sectionHint.text = StrI(m.visibleServices.count()) + " matching services"
+    m.sectionHint.text = StrI(m.visibleServices.count()) + " matching services in " + m.activeRegion
     renderServices()
 end sub
 
@@ -108,26 +140,25 @@ sub showCategory(index)
     category = m.categories[index]
     m.visibleServices = []
     for each service in category.services
-        entry = {
-            title: service.title
-            detail: service.detail
-            category: category.title
-        }
-        if service.DoesExist("appId") then entry.appId = service.appId
-        m.visibleServices.Push(entry)
+        if serviceAvailable(service)
+            entry = { title: service.title, detail: service.detail, category: category.title }
+            if service.DoesExist("appId") then entry.appId = service.appId
+            m.visibleServices.Push(entry)
+        end if
     end for
     m.sectionTitle.text = category.title
-    m.sectionHint.text = "Select a service to see its availability on Roku."
+    m.sectionHint.text = StrI(m.visibleServices.count()) + " services shown for " + m.activeRegion
+    m.detailTitle.text = "SELECT A SERVICE"
+    m.detailText.text = "Choose a listing to see details and whether it can launch as a Roku channel."
     renderServices()
 end sub
 
 sub renderServices()
     clearServiceButtons()
     if m.visibleServices.count() = 0
-        m.sectionHint.text = "No matching services. Try another search."
+        m.sectionHint.text = "No matches in this region. Try another category or search."
         return
     end if
-
     for each service in m.visibleServices
         button = CreateObject("roSGNode", "Button")
         button.text = service.title
@@ -148,18 +179,25 @@ sub onServiceSelected()
     index = m.serviceButtons.buttonSelected
     if index < 0 or index >= m.visibleServices.count() then return
     service = m.visibleServices[index]
+    m.detailTitle.text = service.title + "  •  " + service.category
+    m.detailText.text = service.detail
     if service.DoesExist("appId")
-        m.status.text = "Opening " + service.title + "..."
+        m.detailText.text = m.detailText.text + "  Press OK again to launch the installed Roku app."
         m.top.launchAppId = service.appId
     else
-        m.status.text = service.title + ": " + service.detail + ". Install its official Roku app if available."
+        m.detailText.text = m.detailText.text + "  No verified direct Roku launch is configured."
     end if
 end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
-
-    if key = "down" and m.searchBox.hasFocus()
+    if key = "down" and m.regionButtons.hasFocus()
+        m.searchBox.setFocus(true)
+        return true
+    else if key = "up" and m.searchBox.hasFocus()
+        m.regionButtons.setFocus(true)
+        return true
+    else if key = "down" and m.searchBox.hasFocus()
         m.categoryButtons.setFocus(true)
         return true
     else if key = "up" and m.categoryButtons.hasFocus()
