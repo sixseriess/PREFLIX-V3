@@ -66,3 +66,73 @@ document.addEventListener('click',event => {
 });
 search.addEventListener('input',render);
 render();
+
+
+// Tiny, low-contrast snowfall: intentionally subtle for small phone screens.
+function startSnowfall() {
+  const canvas = document.querySelector('#snowfall');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const context = canvas.getContext('2d', { alpha: true });
+  if (!context) return;
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let frame = 0;
+  let paused = document.hidden;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const amount = Math.max(16, Math.min(34, Math.round(width / 13)));
+    flakes = Array.from({ length: amount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: 0.45 + Math.random() * 0.75,
+      speed: 0.22 + Math.random() * 0.38,
+      drift: (Math.random() - 0.5) * 0.18,
+      alpha: 0.16 + Math.random() * 0.28
+    }));
+  }
+
+  function draw() {
+    if (paused) return;
+    context.clearRect(0, 0, width, height);
+    for (const flake of flakes) {
+      context.beginPath();
+      context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(238,244,255,' + flake.alpha + ')';
+      context.fill();
+      flake.y += flake.speed;
+      flake.x += flake.drift;
+      if (flake.y > height + 3) {
+        flake.y = -3;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -3) flake.x = width + 3;
+      if (flake.x > width + 3) flake.x = -3;
+    }
+    frame = window.requestAnimationFrame(draw);
+  }
+
+  function setPaused() {
+    paused = document.hidden;
+    if (paused) {
+      window.cancelAnimationFrame(frame);
+      context.clearRect(0, 0, width, height);
+    } else {
+      draw();
+    }
+  }
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', setPaused);
+}
+
+startSnowfall();
