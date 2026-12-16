@@ -12,18 +12,21 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/ProviderAppScreen.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x070A12FF" />
-    <Rectangle width="1280" height="8" color="0x8B5CF6FF" />
-    <Label text="PREFLIX  /  APP" translation="[72,34]" width="700" height="34" font="font:SmallBoldSystemFont" color="0xA78BFAFF" />
-    <Label id="providerTitle" text="SERVICE" translation="[72,94]" width="1050" height="76" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
-    <Label id="providerCategory" text="CATEGORY" translation="[76,174]" width="800" height="32" font="font:MediumSystemFont" color="0xAAB5C6FF" />
-    <Rectangle translation="[72,236]" width="1136" height="2" color="0x273246FF" />
-    <Label text="YOUR APP SPACE" translation="[76,274]" width="600" height="34" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
-    <Label id="providerDescription" text="" translation="[76,324]" width="1060" height="82" font="font:MediumSystemFont" color="0xAAB5C6FF" />
-    <Rectangle translation="[72,430]" width="1136" height="126" color="0x111827FF" />
-    <Label text="INTEGRATION STATUS" translation="[100,452]" width="420" height="26" font="font:SmallBoldSystemFont" color="0xA78BFAFF" />
-    <Label id="providerStatus" text="" translation="[100,488]" width="1040" height="48" font="font:MediumSystemFont" color="0xDDE4F0FF" />
-    <ButtonGroup id="providerActions" translation="[72,592]" itemSpacing="12" />
-    <Label text="BACK: PREFLIX DIRECTORY" translation="[840,652]" width="360" height="28" font="font:SmallBoldSystemFont" color="0x8B5CF6FF" />
+    <Rectangle width="1280" height="720" color="0x070A13FF" />
+    <Rectangle width="1280" height="5" color="0x9B6BFFFF" />
+    <Rectangle translation="[42,34]" width="1196" height="640" color="0x111B30FF" />
+    <Rectangle translation="[42,34]" width="6" height="640" color="0xA879FFFF" />
+    <Label text="PREFLIX  /  SERVICE HUB" translation="[82,62]" width="700" height="28" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
+    <Label id="providerTitle" text="SERVICE" translation="[82,112]" width="1080" height="72" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="providerCategory" text="CATEGORY" translation="[86,190]" width="800" height="30" font="font:MediumBoldSystemFont" color="0xAEBCE0FF" />
+    <Rectangle translation="[82,242]" width="1116" height="2" color="0x34415AFF" />
+    <Label text="ABOUT THIS SERVICE" translation="[86,276]" width="600" height="28" font="font:MediumBoldSystemFont" color="0xF4F6FFFF" />
+    <Label id="providerDescription" text="" translation="[86,320]" width="1060" height="78" font="font:MediumSystemFont" color="0xAAB7CCFF" />
+    <Rectangle translation="[82,426]" width="1116" height="126" color="0x1A2740FF" />
+    <Rectangle translation="[82,426]" width="4" height="126" color="0xA879FFFF" />
+    <Label text="PLAYBACK STATUS" translation="[110,446]" width="420" height="26" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
+    <Label id="providerStatus" text="" translation="[110,480]" width="1040" height="56" font="font:MediumSystemFont" color="0xE0E7F5FF" />
+    <ButtonGroup id="providerActions" translation="[84,580]" itemSpacing="12" />
+    <Label text="BACK  /  RETURN TO PREFLIX" translation="[840,624]" width="340" height="28" font="font:SmallBoldSystemFont" color="0x8998B8FF" />
   </children>
 </component>
