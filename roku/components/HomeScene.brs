@@ -276,6 +276,8 @@ sub onActionSelected()
 end sub
 
 sub onPlayerClosed()
+    if m.playerScreen.closeRequested <> true then return
+    m.playerScreen.closeRequested = false
     m.serviceButtons.setFocus(true)
 end sub
 
