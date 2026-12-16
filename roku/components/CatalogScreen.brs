@@ -19,21 +19,17 @@ sub init()
         m.modes.appendChild(button)
     end for
 
-    ' Set the initial tab before observing it so startup does not launch a
-    ' hidden, duplicate request.
     m.modes.buttonSelected = 0
     m.modes.observeField("buttonSelected", "onModeSelected")
     m.grid.observeField("itemSelected", "onItemSelected")
     m.task.observeField("state", "onTaskStateChanged")
-    m.task.observeField("catalogContent", "onResults")
+    m.task.observeField("resultJson", "onResults")
     m.task.observeField("errorMessage", "onErrorMessage")
     m.top.observeField("visible", "onVisibilityChanged")
     m.top.closeRequested = false
 end sub
 
 sub closeCatalog()
-    ' Let an in-flight request finish in its Task thread. Restarting the same
-    ' Task immediately after STOP can race its state transition.
     m.pendingMode = ""
     m.top.visible = false
     m.top.closeRequested = true
@@ -51,8 +47,6 @@ end sub
 
 sub onModeSelected()
     index = m.modes.buttonSelected
-    ' The BACK button handles its own OK press in NavButton. Merely focusing
-    ' that tab must not close Discover.
     if index >= 0 and index < m.modeNames.count()
         loadMode(index)
     end if
@@ -63,8 +57,6 @@ sub loadMode(index as Integer)
     requestedMode = m.modeNames[index]
 
     if m.task.state = "run"
-        ' Keep only the latest tab choice. Start it after the current Task
-        ' reports STOP; never issue STOP and RUN back-to-back.
         m.pendingMode = requestedMode
         m.status.text = "Switching to " + requestedMode + " after the current request..."
         return
@@ -80,7 +72,7 @@ sub startMode(mode as String)
     m.task.apiKey = m.apiKey
     m.task.mode = mode
     m.task.errorMessage = ""
-    m.task.resultCount = 0
+    m.task.resultJson = ""
     m.task.control = "RUN"
 end sub
 
@@ -93,23 +85,45 @@ sub onTaskStateChanged()
     startMode(nextMode)
 end sub
 
+' This callback runs on the render thread. Parse the plain JSON string and
+' create all ContentNodes here, never in the Task thread.
 sub onResults()
-    content = m.task.catalogContent
-    if content = invalid then return
+    raw = m.task.resultJson
+    if raw = invalid or raw = "" then return
 
-    ' The Task builds this ContentNode tree off the render thread. Assigning
-    ' it here is one hand-off instead of constructing every poster on-screen.
-    m.grid.content = content
-    count = m.task.resultCount
-    m.status.text = StrI(count) + " titles loaded from TMDB."
+    items = ParseJson(raw)
+    if items = invalid
+        m.status.text = "TMDB returned catalog data that could not be read."
+        return
+    end if
 
-    if count = 0
-        if m.apiKey = "" or m.apiKey = "YOUR_TMDB_API_KEY"
-            m.status.text = "TMDB is not configured: add the TMDB_API_KEY secret in GitHub Actions and rebuild."
-            m.hasLoaded = false
-        else
-            m.status.text = "TMDB returned no posters. Check the API key and Roku internet connection."
+    content = CreateObject("roSGNode", "ContentNode")
+    count = 0
+    for each item in items
+        if item.poster_path <> invalid and item.poster_path <> ""
+            displayTitle = ""
+            if item.title <> invalid then displayTitle = item.title
+            if item.name <> invalid then displayTitle = item.name
+            if displayTitle <> ""
+                poster = content.CreateChild("ContentNode")
+                poster.title = displayTitle
+                poster.shortDescriptionLine1 = displayTitle
+                poster.hdPosterUrl = "https://image.tmdb.org/t/p/w342" + item.poster_path
+                if item.overview <> invalid then poster.description = item.overview
+
+                releaseDate = ""
+                if item.release_date <> invalid then releaseDate = item.release_date
+                if item.first_air_date <> invalid then releaseDate = item.first_air_date
+                if Len(releaseDate) >= 4 then poster.shortDescriptionLine2 = Left(releaseDate, 4)
+                count = count + 1
+            end if
         end if
+    end for
+
+    m.grid.content = content
+    m.status.text = StrI(count) + " titles loaded from TMDB."
+    if count = 0
+        m.status.text = "TMDB returned no titles with poster artwork."
     else
         m.hasLoaded = true
     end if
