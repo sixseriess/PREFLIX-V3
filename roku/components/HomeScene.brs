@@ -126,8 +126,7 @@ sub init()
             { title: "YouCine (down-master-speed.xyz)", detail: directoryNote, region: "BOTH" },
             { title: "PlayFy (playfy.live)", detail: directoryNote, region: "BOTH" },
             { title: "The Roku Channel — Official Roku channel", detail: "Free, ad-supported movies, shows and live channels in Canada and the US.", appId: "151908", region: "BOTH" },
-            { title: "Tubi — Official Roku channel", detail: "Free, ad-supported movies and television.", appId: "41468", region: "BOTH" },
-            { title: "Pluto TV — Official Roku channel", detail: "Free live channels and on-demand entertainment.", appId: "74519", region: "BOTH" },
+            { title: "Tubi — Official Roku channel", detail: "Free, ad-supported movies and television.", appId: "41468", region: "BOTH" },            { title: "Pluto TV — Official Roku channel", detail: "Free live channels and on-demand entertainment.", appId: "74519", region: "BOTH" },
             { title: "Plex — Official Roku channel", detail: "Free streaming, live channels and your personal media.", appId: "13535", region: "BOTH" },
             { title: "YouTube — Official Roku channel", detail: "Official videos, studios and broadcaster channels.", appId: "837", region: "BOTH" }
         ] }
@@ -179,7 +178,7 @@ sub init()
         button.minWidth = 150
         button.maxWidth = 170
         button.height = 48
-        button.downFocusTarget = "categoryButtons"
+        button.downFocusTarget = "searchBox"
         m.regionButtons.appendChild(button)
     end for
     for each category in m.categories
@@ -256,8 +255,7 @@ sub onSearchChanged()
                 if service.DoesExist("streamUrl") then entry.streamUrl = service.streamUrl
                 if service.DoesExist("streamFormat") then entry.streamFormat = service.streamFormat
                 m.visibleServices.Push(entry)
-            end if
-        end for
+            end if        end for
     end for
     m.sectionTitle.text = "SEARCH RESULTS"
     m.sectionHint.text = StrI(m.visibleServices.count()) + " matching services in " + m.activeRegion
@@ -386,8 +384,7 @@ sub onProviderActionRequested()
     end if
 end sub
 
-sub onProviderClosed()
-    if m.providerScreen.closeRequested <> true then return
+sub onProviderClosed()    if m.providerScreen.closeRequested <> true then return
     m.providerScreen.closeRequested = false
     m.serviceButtons.setFocus(true)
 end sub
