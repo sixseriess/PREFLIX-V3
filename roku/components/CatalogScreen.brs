@@ -7,9 +7,9 @@ sub init()
     m.apiKey = getCatalogApiKey()
     m.hasLoaded = false
     m.top.observeField("visible", "onVisibilityChanged")
-    m.modeNames = ["trending", "movies", "shows"]
+    m.modeNames = ["trending", "movies", "shows", "toprated"]
 
-    for each modeName in ["TRENDING", "MOVIES", "TV SHOWS"]
+    for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED"]
         button = CreateObject("roSGNode", "NavButton")
         button.text = modeName
         button.minWidth = 150
@@ -62,10 +62,11 @@ sub onResults()
                 node = content.CreateChild("ContentNode")
                 if item.title <> invalid then node.title = item.title
                 if item.name <> invalid then node.title = item.name
+                node.shortDescriptionLine1 = node.title
                 node.hdPosterUrl = "https://image.tmdb.org/t/p/w342" + item.poster_path
                 if item.overview <> invalid then node.description = item.overview
-                if item.release_date <> invalid then node.shortDescriptionLine1 = Left(item.release_date, 4)
-                if item.first_air_date <> invalid then node.shortDescriptionLine1 = Left(item.first_air_date, 4)
+                if item.release_date <> invalid then node.shortDescriptionLine2 = Left(item.release_date, 4)
+                if item.first_air_date <> invalid then node.shortDescriptionLine2 = Left(item.first_air_date, 4)
                 count = count + 1
             end if
         end for
