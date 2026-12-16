@@ -11,11 +11,13 @@ PREFLIX for Roku is a native Roku SceneGraph channel with a widescreen 16:9 layo
 - Canada and United States are selectable. The imported TBCPL list is the US directory snapshot; a region toggle is not proof that every third-party site is available in Canada. Regional availability needs to be checked with each provider.
 - Manga and ordinary website entries are directory listings, not a promise that a Roku channel can read or play them.
 
-## What actually opens
+## Provider app spaces
 
-Only entries with a configured, verified Roku channel ID can launch a Roku channel from PREFLIX. In this build, the quick-launch mappings are Tubi, Pluto TV, Plex, and YouTube.
+Selecting any directory entry now opens a dedicated full-screen, 16:9 native PREFLIX provider app space. Each space displays the provider name, category, description, and integration status, with remote-friendly action and Back navigation. This is the native TV app shell for each TBCPL listing; it is not a webview and does not pretend an unsupported website is playable.
 
-Other TBCPL entries are currently catalog-only. Roku does not provide a general-purpose browser that can embed arbitrary websites inside a native channel. A website URL is not a video stream URL. Direct playback requires a provider-authorized Roku-compatible media stream (for example HLS, DASH, or MP4) and any required authentication/DRM support. PREFLIX does not scrape webpages, extract hidden streams, bypass DRM, or relay third-party content.
+Only entries with a configured, verified Roku channel ID can launch a Roku channel from PREFLIX. In this build, the quick-launch mappings are Tubi, Pluto TV, Plex, and YouTube. Entries with a configured authorized stream can use the native player.
+
+Other TBCPL entries open their own app space but remain marked as awaiting a supported provider integration. Roku does not provide a general-purpose browser that can embed arbitrary websites inside a native channel. A website URL is not a video stream URL. Direct playback requires a provider-authorized Roku-compatible media stream (for example HLS, DASH, or MP4) and any required authentication/DRM support. PREFLIX does not scrape webpages, extract hidden streams, bypass DRM, or relay third-party content.
 
 No direct TBCPL stream has been verified or wired into the native player. The full 16-region selector from TBCPL is also not implemented yet; the current selector is Canada/United States only.
 
