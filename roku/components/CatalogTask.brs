@@ -5,7 +5,7 @@ end sub
 sub loadCatalog()
     apiKey = Trim(m.top.apiKey)
     if apiKey = "" or apiKey = "YOUR_TMDB_API_KEY"
-        m.top.errorMessage = "Add a TMDB API key to CatalogConfig.brs to load the live movie and TV catalog."
+        m.top.errorMessage = "Catalog is not configured. Add the TMDB_API_KEY repository secret and rebuild PREFLIX."
         m.top.results = []
         return
     end if
