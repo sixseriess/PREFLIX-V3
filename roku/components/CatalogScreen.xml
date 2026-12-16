@@ -6,17 +6,18 @@
   <script type="text/brightscript" uri="pkg:/source/CatalogConfig.brs" />
   <script type="text/brightscript" uri="pkg:/components/CatalogScreen.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x070A13FF" />
-    <Rectangle width="1280" height="5" color="0x9B6BFFFF" />
-    <Label text="PREFLIX  /  DISCOVER" translation="[64,34]" width="600" height="28" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
-    <Label text="MOVIES &amp; TV SHOWS" translation="[64,72]" width="900" height="54" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="catalogStatus" text="Loading trending titles..." translation="[68,132]" width="1120" height="30" font="font:SmallSystemFont" color="0xAAB7CCFF" />
-    <ButtonGroup id="catalogModes" translation="[68,174]" layoutDirection="horiz" itemSpacing="12" />
-    <PosterGrid id="catalogGrid" translation="[64,238]" basePosterSize="[190,285]" numColumns="5" numRows="1" itemSpacing="[20,18]" posterDisplayMode="scaleToFit" caption1NumLines="1" caption2NumLines="1" />
-    <Label id="catalogDetails" text="Select a title to see its description." translation="[68,652]" width="1110" height="34" font="font:SmallSystemFont" color="0xD6DFF0FF" />
-    <Label text="TMDB" translation="[68,690]" width="90" height="22" font="font:SmallBoldSystemFont" color="0x01B4E4FF" />
-    <Label text="This product uses the TMDB API but is not endorsed or certified by TMDB." translation="[160,690]" width="650" height="22" font="font:SmallSystemFont" color="0x8998B8FF" />
-    <Label text="BACK  /  RETURN TO PREFLIX" translation="[870,688]" width="340" height="22" font="font:SmallBoldSystemFont" color="0x8998B8FF" />
+    <Rectangle width="1280" height="720" color="0x07130FFF" />
+    <Rectangle width="1280" height="6" color="0xC83D4BFF" />
+    <Label text="❄  PREFLIX  /  DISCOVER" translation="[64,30]" width="620" height="28" font="font:SmallBoldSystemFont" color="0xE8C77DFF" />
+    <Label text="MOVIES &amp; TV SHOWS" translation="[64,68]" width="900" height="54" font="font:LargeBoldSystemFont" color="0xFFF8E9FF" />
+    <Label id="catalogStatus" text="Loading trending titles..." translation="[68,126]" width="1120" height="30" font="font:SmallSystemFont" color="0xB8CCBDFF" />
+    <ButtonGroup id="catalogModes" translation="[68,170]" layoutDirection="horiz" itemSpacing="12" />
+    <Rectangle translation="[48,230]" width="1184" height="370" color="0x142B21FF" />
+    <PosterGrid id="catalogGrid" translation="[64,250]" basePosterSize="[190,285]" numColumns="5" numRows="1" itemSpacing="[20,18]" posterDisplayMode="scaleToFit" caption1NumLines="1" caption2NumLines="1" />
+    <Label id="catalogDetails" text="Select a title to see its description." translation="[68,620]" width="1110" height="44" font="font:SmallSystemFont" color="0xE2EBDDFF" />
+    <Label text="TMDB" translation="[68,686]" width="90" height="22" font="font:SmallBoldSystemFont" color="0xE8C77DFF" />
+    <Label text="This product uses the TMDB API but is not endorsed or certified by TMDB." translation="[160,686]" width="650" height="22" font="font:SmallSystemFont" color="0x9DB3A2FF" />
+    <Label text="BACK  /  RETURN TO PREFLIX" translation="[870,686]" width="340" height="22" font="font:SmallBoldSystemFont" color="0xE8C77DFF" />
     <CatalogTask id="catalogTask" />
   </children>
 </component>
