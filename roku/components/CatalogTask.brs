@@ -14,6 +14,7 @@ sub loadCatalog()
     endpoint = "https://api.themoviedb.org/3/trending/all/week"
     if mode = "movies" then endpoint = "https://api.themoviedb.org/3/movie/popular"
     if mode = "shows" then endpoint = "https://api.themoviedb.org/3/tv/popular"
+    if mode = "toprated" then endpoint = "https://api.themoviedb.org/3/movie/top_rated"
 
     url = endpoint + "?api_key=" + apiKey + "&language=en-US&page=1"
     transfer = CreateObject("roUrlTransfer")
