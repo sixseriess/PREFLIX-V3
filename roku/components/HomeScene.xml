@@ -5,28 +5,35 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x080B12FF" />
-    <Rectangle width="1280" height="6" color="0x8B5CF6FF" />
-    <Rectangle width="14" height="720" color="0x8B5CF6FF" />
-    <Label text="PREFLIX" translation="[68,24]" width="460" height="68" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
-    <Label text="THE STREAMING DIRECTORY FOR YOUR BIG SCREEN" translation="[72,84]" width="760" height="28" font="font:SmallSystemFont" color="0x9BA7BAFF" />
-    <Label text="REGION" translation="[72,124]" width="150" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <ButtonGroup id="regionButtons" translation="[72,150]" layoutDirection="horiz" itemSpacing="8" />
-    <Label text="SEARCH" translation="[690,124]" width="160" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <TextEditBox id="searchBox" translation="[690,150]" width="500" height="52" hintText="Find a service..." />
-    <Label text="BROWSE CATEGORIES" translation="[72,222]" width="500" height="28" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <ButtonGroup id="categoryButtons" translation="[72,254]" layoutDirection="horiz" itemSpacing="8" />
-    <Rectangle translation="[72,344]" width="1136" height="2" color="0x273246FF" />
-    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[72,364]" width="800" height="42" font="font:MediumBoldSystemFont" color="0xDDE4F0FF" />
-    <Label id="sectionHint" text="Choose a category or search the directory." translation="[72,406]" width="700" height="28" font="font:SmallSystemFont" color="0x8997ABFF" />
-    <ButtonGroup id="pageButtons" translation="[820,394]" layoutDirection="horiz" itemSpacing="8" />
-    <ButtonGroup id="serviceButtons" translation="[72,450]" layoutDirection="horiz" itemSpacing="12" />
-    <Rectangle translation="[72,548]" width="1136" height="2" color="0x273246FF" />
-    <Label id="detailTitle" text="SELECT A SERVICE" translation="[72,566]" width="800" height="32" font="font:MediumBoldSystemFont" color="0xF7F8FCFF" />
-    <Label id="detailText" text="Service details and Roku availability will appear here." translation="[72,600]" width="850" height="48" font="font:SmallSystemFont" color="0xAAB5C6FF" />
-    <ButtonGroup id="actionButtons" translation="[970,574]" layoutDirection="horiz" itemSpacing="8" />
+    <Rectangle width="1280" height="720" color="0x070A13FF" />
+    <Rectangle width="1280" height="5" color="0x9B6BFFFF" />
+    <Rectangle translation="[0,5]" width="1280" height="715" color="0x0A1020FF" />
+    <Rectangle translation="[0,5]" width="1280" height="715" color="0x0A1020FF" />
+    <Rectangle translation="[30,22]" width="1220" height="166" color="0x111B30FF" />
+    <Rectangle translation="[30,22]" width="6" height="166" color="0xA879FFFF" />
+    <Rectangle translation="[42,35]" width="4" height="36" color="0xA879FFFF" />
+    <Label text="PREFLIX" translation="[62,28]" width="420" height="56" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+    <Label text="YOUR BIG-SCREEN ENTERTAINMENT HUB" translation="[64,82]" width="650" height="26" font="font:SmallBoldSystemFont" color="0xAEBCE0FF" />
+    <Label text="DISCOVER  •  SEARCH  •  WATCH" translation="[64,111]" width="520" height="24" font="font:SmallSystemFont" color="0x8E9CB8FF" />
+    <Rectangle translation="[650,40]" width="1" height="112" color="0x34415AFF" />
+    <Label text="YOUR REGION" translation="[684,48]" width="180" height="22" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
+    <ButtonGroup id="regionButtons" translation="[680,78]" layoutDirection="horiz" itemSpacing="8" />
+    <Label text="FIND SOMETHING TO WATCH" translation="[72,205]" width="470" height="22" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
+    <TextEditBox id="searchBox" translation="[72,232]" width="1136" height="48" hintText="Search services, channels and categories..." />
+    <Label text="BROWSE BY CATEGORY" translation="[72,300]" width="500" height="28" font="font:MediumBoldSystemFont" color="0xF4F6FFFF" />
+    <ButtonGroup id="categoryButtons" translation="[72,334]" layoutDirection="horiz" itemSpacing="8" />
+    <Rectangle translation="[60,420]" width="1160" height="166" color="0x111A2BFF" />
+    <Rectangle translation="[60,420]" width="1160" height="3" color="0x39466AFF" />
+    <Label id="sectionTitle" text="FEATURED SERVICES" translation="[82,433]" width="660" height="34" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="sectionHint" text="Choose a category or search the directory." translation="[82,468]" width="680" height="24" font="font:SmallSystemFont" color="0x9BAAC4FF" />
+    <ButtonGroup id="pageButtons" translation="[850,452]" layoutDirection="horiz" itemSpacing="8" />
+    <ButtonGroup id="serviceButtons" translation="[78,500]" layoutDirection="horiz" itemSpacing="12" />
+    <Rectangle translation="[60,604]" width="1160" height="2" color="0x2C3850FF" />
+    <Label id="detailTitle" text="PICK A SERVICE" translation="[72,620]" width="760" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="detailText" text="Service details and playback availability will appear here." translation="[72,651]" width="850" height="42" font="font:SmallSystemFont" color="0xAAB7CCFF" />
+    <ButtonGroup id="actionButtons" translation="[970,632]" layoutDirection="horiz" itemSpacing="8" />
+    <Label text="PREFLIX  /  MADE FOR THE BIG SCREEN" translation="[72,696]" width="680" height="18" font="font:SmallSystemFont" color="0x64728DFF" />
     <ProviderAppScreen id="providerScreen" visible="false" />
     <PlayerScreen id="playerScreen" visible="false" />
-    <Label text="PREFLIX TV  •  DIRECTORY + OFFICIAL ROKU APP LAUNCH" translation="[72,674]" width="800" height="24" font="font:SmallSystemFont" color="0x59677CFF" />
   </children>
 </component>
