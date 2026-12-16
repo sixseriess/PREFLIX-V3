@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="CatalogTask" extends="Task">
+  <interface>
+    <field id="apiKey" type="string" />
+    <field id="mode" type="string" />
+    <field id="results" type="array" />
+    <field id="errorMessage" type="string" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/CatalogTask.brs" />
+</component>
