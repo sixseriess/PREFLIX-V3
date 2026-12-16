@@ -1,0 +1,8 @@
+{
+  "appId": "com.preflix.mobile",
+  "appName": "PREFLIX",
+  "webDir": "www",
+  "plugins": {
+    "Browser": {}
+  }
+}
