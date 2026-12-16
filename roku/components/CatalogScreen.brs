@@ -9,11 +9,11 @@ sub init()
     m.top.observeField("visible", "onVisibilityChanged")
     m.modeNames = ["trending", "movies", "shows", "toprated"]
 
-    for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED"]
+    for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED", "BACK"]
         button = CreateObject("roSGNode", "NavButton")
         button.text = modeName
-        button.minWidth = 150
-        button.maxWidth = 190
+        button.minWidth = 145
+        button.maxWidth = 185
         button.height = 48
         m.modes.appendChild(button)
     end for
@@ -24,6 +24,12 @@ sub init()
     m.task.observeField("errorMessage", "onErrorMessage")
     m.top.closeRequested = false
     m.modes.buttonSelected = 0
+end sub
+
+sub closeCatalog()
+    m.task.control = "STOP"
+    m.top.visible = false
+    m.top.closeRequested = true
 end sub
 
 sub onVisibilityChanged()
@@ -49,7 +55,12 @@ sub loadMode(index as Integer)
 end sub
 
 sub onModeSelected()
-    loadMode(m.modes.buttonSelected)
+    index = m.modes.buttonSelected
+    if index = 4
+        closeCatalog()
+    else
+        loadMode(index)
+    end if
 end sub
 
 sub onResults()
@@ -72,8 +83,14 @@ sub onResults()
         end for
     end if
     m.grid.content = content
-    m.status.text = StrI(count) + " titles loaded from the live catalog."
-    if count = 0 then m.status.text = "No poster results were returned. Try another category."
+    m.status.text = StrI(count) + " titles loaded from TMDB."
+    if count = 0
+        if m.apiKey = "" or m.apiKey = "YOUR_TMDB_API_KEY"
+            m.status.text = "TMDB is not configured: add the TMDB_API_KEY secret in GitHub Actions and rebuild."
+        else
+            m.status.text = "TMDB returned no posters. Check the API key and Roku internet connection."
+        end if
+    end if
 end sub
 
 sub onErrorMessage()
@@ -94,9 +111,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if key = "back"
-        m.task.control = "STOP"
-        m.top.visible = false
-        m.top.closeRequested = true
+        closeCatalog()
         return true
     else if key = "up" and m.grid.isInFocusChain()
         m.modes.setFocus(true)
