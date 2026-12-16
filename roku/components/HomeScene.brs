@@ -163,12 +163,14 @@ sub init()
 
     previousButton = CreateObject("roSGNode", "NavButton")
     previousButton.text = "PREVIOUS"
+    previousButton.actionName = "previousPage"
     previousButton.minWidth = 130
     previousButton.maxWidth = 150
     previousButton.height = 44
     m.pageButtons.appendChild(previousButton)
     nextButton = CreateObject("roSGNode", "NavButton")
     nextButton.text = "NEXT"
+    nextButton.actionName = "nextPage"
     nextButton.minWidth = 100
     nextButton.maxWidth = 120
     nextButton.height = 44
@@ -484,3 +486,17 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
     return false
 end function
+
+sub handlePageAction(actionName as String)
+    pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
+    if pageCount <= 1 then return
+
+    if actionName = "previousPage"
+        if m.pageIndex > 0 then m.pageIndex = m.pageIndex - 1
+    else if actionName = "nextPage"
+        if m.pageIndex < pageCount - 1 then m.pageIndex = m.pageIndex + 1
+    end if
+
+    renderServices()
+    if m.serviceButtons.getChildCount() > 0 then m.serviceButtons.setFocus(true)
+end sub
