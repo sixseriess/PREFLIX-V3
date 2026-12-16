@@ -22,3 +22,17 @@ The GitHub Actions workflow packages this directory into a sideload ZIP with `ma
 To install, enable Roku developer mode, find the device IP under Settings > Network > About, then upload the ZIP through the Roku developer installer from a browser on the same network.
 
 The channel has not yet been tested on the Boldever C100R projector. Final installation and remote testing must happen on that device.
+
+
+## Native playback layer
+
+PREFLIX now includes a SceneGraph Video player component for provider-authorized direct streams. A directory entry can supply:
+
+- `streamUrl`: a direct media manifest or file URL
+- `streamFormat`: `hls`, `dash`, `mp4`, or `mkv`
+
+When a selected entry has a compatible stream URL, **OPEN / PLAY** opens the native Roku player. The player reports buffering, playback, completion, and playback errors, and the Back button returns to the directory. Entries with a configured Roku channel ID use the same action to launch that channel instead.
+
+This is playback infrastructure, not an automatic website extractor. A TBCPL webpage URL is not itself a playable stream URL. Each provider still needs to expose a compatible media stream and any required authorization, headers, cookies, or DRM integration. Roku's native player supports formats and protection schemes documented by Roku; unsupported browser-only players cannot be embedded as websites. No TBCPL site's direct stream has been verified or wired into this build yet.
+
+Roku playback references: [Playing Videos](https://developer.roku.com/dev/docs/playing-videos) and [Streaming specifications](https://developer.roku.com/dev/docs/media).
