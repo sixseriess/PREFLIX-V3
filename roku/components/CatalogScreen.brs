@@ -49,6 +49,15 @@ sub onVisibilityChanged()
     end if
 end sub
 
+sub onModeSelected()
+    index = m.modes.buttonSelected
+    ' The BACK button handles its own OK press in NavButton. Merely focusing
+    ' that tab must not close Discover.
+    if index >= 0 and index < m.modeNames.count()
+        loadMode(index)
+    end if
+end sub
+
 sub loadMode(index as Integer)
     if index < 0 or index >= m.modeNames.count() then return
     requestedMode = m.modeNames[index]
@@ -70,6 +79,8 @@ sub startMode(mode as String)
     m.details.text = "Choose a movie or show to view its overview."
     m.task.apiKey = m.apiKey
     m.task.mode = mode
+    m.task.errorMessage = ""
+    m.task.resultCount = 0
     m.task.control = "RUN"
 end sub
 
