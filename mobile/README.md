@@ -14,23 +14,21 @@ A separate phone-first Capacitor app. The Windows Electron application remains u
 
 The GitHub Actions workflow builds a debug APK and uploads it as an Actions artifact whenever files in `mobile/` change. A debug APK is suitable for testing and direct installation after enabling installation from the source; a signed release APK should be created for public distribution.
 
-## iPhone IPA
+## iPhone IPA for SideInstaller
 
-An iOS archive can only be built on macOS with Xcode. To export an installable, signed IPA, an Apple Developer signing certificate, matching provisioning profile, and bundle identifier/team configuration are required. These credentials must be added as GitHub Actions secrets before the iOS release workflow can export an IPA. Never commit signing certificates or passwords to the repository.
+The **PREFLIX iOS IPA** workflow builds an unsigned iOS app on GitHub's macOS runner, packages it as `PREFLIX-unsigned.ipa`, and uploads it as the `preflix-ios-unsigned-ipa` Actions artifact. It does not require paid Apple Developer membership, signing certificates, provisioning profiles, or Apple credentials in GitHub.
+
+To install it:
+
+1. Open the repository's Actions tab and select the latest successful **PREFLIX iOS IPA** run.
+2. Download the `preflix-ios-unsigned-ipa` artifact and extract the ZIP to get `PREFLIX-unsigned.ipa`.
+3. Transfer the IPA to your iPhone (for example, through iCloud Drive or the Files app).
+4. In the official SideInstaller app, choose **Custom .ipa**, select the file, and follow its on-device signing and install prompts.
+
+SideInstaller uses your Apple Account on your device to sign and install the IPA. Free Apple Account provisioning has Apple's normal limits, including a short signing period and app-ID limits. Check SideInstaller's current help for iOS-version-specific setup requirements. Only install SideInstaller from https://sideinstaller.net/ or its official GitHub repository.
 
 ## Notes
 
 - Mobile opens third-party services in the system browser for compatibility. It does not bypass DRM, subscriptions, regional limits, or provider restrictions.
 - The mobile app is intentionally separate from the Electron Windows build.
-
-## Signed iPhone IPA through GitHub Actions
-
-The iOS workflow is included, but GitHub cannot produce an installable signed IPA until the repository has the following Actions secrets configured:
-
-- `IOS_CERTIFICATE_BASE64`: base64-encoded Apple Distribution `.p12` certificate.
-- `IOS_CERTIFICATE_PASSWORD`: password used to export that `.p12`.
-- `IOS_PROVISION_PROFILE_BASE64`: base64-encoded Ad Hoc provisioning profile matching the app ID and distribution certificate.
-- `IOS_TEAM_ID`: Apple Developer Team ID.
-- `IOS_BUNDLE_ID` (optional): bundle identifier; defaults to `com.preflix.mobile`.
-
-These signing assets require an Apple Developer account and must match one another. After the secrets are configured, run **PREFLIX iOS IPA** from the repository's Actions tab. The resulting IPA is uploaded as a workflow artifact. This is separate from App Store submission and does not automatically install the app on an iPhone.
+- An unsigned IPA is not directly installable by iOS; it must be signed by SideInstaller or another compatible sideloading tool.
