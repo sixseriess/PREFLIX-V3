@@ -6,7 +6,7 @@ sub init()
     m.task = m.top.findNode("catalogTask")
     m.apiKey = getCatalogApiKey()
     m.hasLoaded = false
-    m.top.observeField("visible", "onVisibilityChanged")
+    m.pendingMode = ""
     m.modeNames = ["trending", "movies", "shows", "toprated"]
 
     for each modeName in ["TRENDING", "MOVIES", "TV SHOWS", "TOP RATED", "BACK"]
@@ -19,16 +19,22 @@ sub init()
         m.modes.appendChild(button)
     end for
 
+    ' Set the initial tab before observing it so startup does not launch a
+    ' hidden, duplicate request.
+    m.modes.buttonSelected = 0
     m.modes.observeField("buttonSelected", "onModeSelected")
     m.grid.observeField("itemSelected", "onItemSelected")
-    m.task.observeField("results", "onResults")
+    m.task.observeField("state", "onTaskStateChanged")
+    m.task.observeField("catalogContent", "onResults")
     m.task.observeField("errorMessage", "onErrorMessage")
+    m.top.observeField("visible", "onVisibilityChanged")
     m.top.closeRequested = false
-    m.modes.buttonSelected = 0
 end sub
 
 sub closeCatalog()
-    m.task.control = "STOP"
+    ' Let an in-flight request finish in its Task thread. Restarting the same
+    ' Task immediately after STOP can race its state transition.
+    m.pendingMode = ""
     m.top.visible = false
     m.top.closeRequested = true
 end sub
@@ -38,77 +44,77 @@ sub onVisibilityChanged()
         m.modes.setFocus(true)
         if not m.hasLoaded
             m.hasLoaded = true
-            loadMode(0)
+            loadMode(m.modes.buttonSelected)
         end if
-    else
-        m.task.control = "STOP"
     end if
 end sub
 
 sub loadMode(index as Integer)
     if index < 0 or index >= m.modeNames.count() then return
-    m.status.text = "Loading " + m.modeNames[index] + " titles..."
-    m.details.text = "Choose a movie or show to view its overview."
-    m.task.control = "STOP"
-    m.task.apiKey = m.apiKey
-    m.task.mode = m.modeNames[index]
-    m.task.control = "RUN"
-end sub
+    requestedMode = m.modeNames[index]
 
-sub onModeSelected()
-    index = m.modes.buttonSelected
-    if index = 4
-        closeCatalog()
-    else
-        loadMode(index)
-    end if
-end sub
-
-sub onResults()
-    if m.task.errorMessage <> invalid and m.task.errorMessage <> ""
-        m.status.text = m.task.errorMessage
-        m.grid.content = CreateObject("roSGNode", "ContentNode")
+    if m.task.state = "run"
+        ' Keep only the latest tab choice. Start it after the current Task
+        ' reports STOP; never issue STOP and RUN back-to-back.
+        m.pendingMode = requestedMode
+        m.status.text = "Switching to " + requestedMode + " after the current request..."
         return
     end if
 
-    items = m.task.results
-    content = CreateObject("roSGNode", "ContentNode")
-    count = 0
-    if items <> invalid
-        for each item in items
-            if item.poster_path <> invalid and item.poster_path <> ""
-                node = content.CreateChild("ContentNode")
-                if item.title <> invalid then node.title = item.title
-                if item.name <> invalid then node.title = item.name
-                node.shortDescriptionLine1 = node.title
-                node.hdPosterUrl = "https://image.tmdb.org/t/p/w342" + item.poster_path
-                if item.overview <> invalid then node.description = item.overview
-                if item.release_date <> invalid then node.shortDescriptionLine2 = Left(item.release_date, 4)
-                if item.first_air_date <> invalid then node.shortDescriptionLine2 = Left(item.first_air_date, 4)
-                count = count + 1
-            end if
-        end for
-    end if
+    startMode(requestedMode)
+end sub
+
+sub startMode(mode as String)
+    m.pendingMode = ""
+    m.status.text = "Loading " + mode + " titles..."
+    m.details.text = "Choose a movie or show to view its overview."
+    m.task.apiKey = m.apiKey
+    m.task.mode = mode
+    m.task.control = "RUN"
+end sub
+
+sub onTaskStateChanged()
+    if m.task.state <> "stop" then return
+    if m.pendingMode = "" then return
+
+    nextMode = m.pendingMode
+    m.pendingMode = ""
+    startMode(nextMode)
+end sub
+
+sub onResults()
+    content = m.task.catalogContent
+    if content = invalid then return
+
+    ' The Task builds this ContentNode tree off the render thread. Assigning
+    ' it here is one hand-off instead of constructing every poster on-screen.
     m.grid.content = content
+    count = m.task.resultCount
     m.status.text = StrI(count) + " titles loaded from TMDB."
+
     if count = 0
         if m.apiKey = "" or m.apiKey = "YOUR_TMDB_API_KEY"
             m.status.text = "TMDB is not configured: add the TMDB_API_KEY secret in GitHub Actions and rebuild."
+            m.hasLoaded = false
         else
             m.status.text = "TMDB returned no posters. Check the API key and Roku internet connection."
         end if
+    else
+        m.hasLoaded = true
     end if
 end sub
 
 sub onErrorMessage()
     if m.task.errorMessage <> invalid and m.task.errorMessage <> ""
         m.status.text = m.task.errorMessage
+        m.grid.content = CreateObject("roSGNode", "ContentNode")
+        m.hasLoaded = false
     end if
 end sub
 
 sub onItemSelected()
     index = m.grid.itemSelected
-    if index < 0 then return
+    if index < 0 or m.grid.content = invalid then return
     item = m.grid.content.getChild(index)
     if item <> invalid
         m.details.text = item.title + "  •  " + item.description
@@ -124,7 +130,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.modes.setFocus(true)
         return true
     else if key = "down" and m.modes.isInFocusChain()
-        m.grid.setFocus(true)
+        if m.grid.content <> invalid and m.grid.content.getChildCount() > 0
+            m.grid.setFocus(true)
+        end if
         return true
     end if
     return false
