@@ -40,3 +40,5 @@ The channel has not yet been installed or tested on the Boldever C100R projector
 ## Safety note
 
 TBCPL is a directory of third-party destinations, not the operator of those sites. External destinations can change, show aggressive ads, request downloads, or collect information. PREFLIX does not install third-party apps or download files from those sites. Use official Roku channels and provider websites where possible.
+
+Roku UI layout update: button groups are configured for horizontal navigation rows.
