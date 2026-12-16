@@ -64,6 +64,12 @@ sub onModeSelected()
 end sub
 
 sub onResults()
+    if m.task.errorMessage <> invalid and m.task.errorMessage <> ""
+        m.status.text = m.task.errorMessage
+        m.grid.content = CreateObject("roSGNode", "ContentNode")
+        return
+    end if
+
     items = m.task.results
     content = CreateObject("roSGNode", "ContentNode")
     count = 0
