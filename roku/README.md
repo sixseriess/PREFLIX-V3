@@ -2,38 +2,39 @@
 
 PREFLIX for Roku is a native Roku SceneGraph channel with a widescreen 16:9 layout (1280×720 logical canvas), designed for a television/projector and Roku remote.
 
-## Current directory experience
-- Six sections based on TBCPL: Movies & Shows, Anime, Manga, Live TV & Sports, Paid Services, and Apps.
-- Search across the directory by service name, description, and category.
-- Region filter for Canada and the United States.
-- Service detail text and quick-launch mappings for Tubi, Pluto TV, Plex, and YouTube.
-- Four-at-a-time paginated service results so longer categories fit the TV screen and remain navigable with a Roku remote.
-- Paid-service entries for the services listed by TBCPL, with region/availability notes.
+## Directory
 
-## Scope and playback
-TBCPL is a curated directory with third-party destinations. PREFLIX does not copy or enable unverified third-party streaming sources. It focuses on official services, legal free options, and Roku-compatible apps. Some TBCPL categories (especially manga and apps) include services that do not have a verified native Roku channel; those are informational directory entries only.
+- Includes the 112 entries shown in the United States TBCPL snapshot across Movies & Shows (24), Anime (23), Manga (25), Live TV & Sports (18), Paid Services (13), and Apps (9).
+- Adds four separately labeled official Roku launch shortcuts: Tubi, Pluto TV, Plex, and YouTube.
+- Search covers service names, domains, descriptions, and categories.
+- TV-friendly four-at-a-time pagination keeps long categories navigable with the remote.
+- Canada and United States are selectable. The imported TBCPL list is the US directory snapshot; a region toggle is not proof that every third-party site is available in Canada. Regional availability needs to be checked with each provider.
+- Manga and ordinary website entries are directory listings, not a promise that a Roku channel can read or play them.
 
-Roku channels do not provide a general-purpose browser for embedding arbitrary websites. A directory entry is not a promise that its website can play on Roku. Direct playback requires an official Roku channel or a provider-authorized Roku-compatible stream.
+## What actually opens
 
-The current region filter contains Canada and the United States only; it is not yet the full 16-region selector shown on TBCPL. The catalogue is a curated Roku-compatible subset, not a byte-for-byte copy of TBCPL's changing site database.
+Only entries with a configured, verified Roku channel ID can launch a Roku channel from PREFLIX. In this build, the quick-launch mappings are Tubi, Pluto TV, Plex, and YouTube.
+
+Other TBCPL entries are currently catalog-only. Roku does not provide a general-purpose browser that can embed arbitrary websites inside a native channel. A website URL is not a video stream URL. Direct playback requires a provider-authorized Roku-compatible media stream (for example HLS, DASH, or MP4) and any required authentication/DRM support. PREFLIX does not scrape webpages, extract hidden streams, bypass DRM, or relay third-party content.
+
+No direct TBCPL stream has been verified or wired into the native player. The full 16-region selector from TBCPL is also not implemented yet; the current selector is Canada/United States only.
+
+## Native player
+
+A SceneGraph Video player is included for future provider-authorized streams. A service can supply:
+- `streamUrl`: a direct media manifest or file URL
+- `streamFormat`: `hls`, `dash`, `mp4`, `mkv`, or `ism`
+
+The player reports buffering, playback, completion, and errors. Press Back to return to the directory. The player component is infrastructure; it does not make unsupported websites playable.
 
 ## Packaging and installation
-The GitHub Actions workflow packages this directory into a sideload ZIP with `manifest` at the ZIP root. It validates required files and creates an archive; it does not compile BrightScript or certify runtime compatibility.
+
+The GitHub Actions workflow packages `roku/` into a sideload ZIP with `manifest` at the ZIP root and checks the required files/XML. Packaging is not a BrightScript compile, Roku certification, or hardware test.
 
 To install, enable Roku developer mode, find the device IP under Settings > Network > About, then upload the ZIP through the Roku developer installer from a browser on the same network.
 
-The channel has not yet been tested on the Boldever C100R projector. Final installation and remote testing must happen on that device.
+The channel has not yet been installed or tested on the Boldever C100R projector. The final remote, video playback, focus, and screen-layout checks must happen on that device.
 
+## Safety note
 
-## Native playback layer
-
-PREFLIX now includes a SceneGraph Video player component for provider-authorized direct streams. A directory entry can supply:
-
-- `streamUrl`: a direct media manifest or file URL
-- `streamFormat`: `hls`, `dash`, `mp4`, or `mkv`
-
-When a selected entry has a compatible stream URL, **OPEN / PLAY** opens the native Roku player. The player reports buffering, playback, completion, and playback errors, and the Back button returns to the directory. Entries with a configured Roku channel ID use the same action to launch that channel instead.
-
-This is playback infrastructure, not an automatic website extractor. A TBCPL webpage URL is not itself a playable stream URL. Each provider still needs to expose a compatible media stream and any required authorization, headers, cookies, or DRM integration. Roku's native player supports formats and protection schemes documented by Roku; unsupported browser-only players cannot be embedded as websites. No TBCPL site's direct stream has been verified or wired into this build yet.
-
-Roku playback references: [Playing Videos](https://developer.roku.com/dev/docs/playing-videos) and [Streaming specifications](https://developer.roku.com/dev/docs/media).
+TBCPL is a directory of third-party destinations, not the operator of those sites. External destinations can change, show aggressive ads, request downloads, or collect information. PREFLIX does not install third-party apps or download files from those sites. Use official Roku channels and provider websites where possible.
