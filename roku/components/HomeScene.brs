@@ -148,6 +148,7 @@ sub init()
     m.pageIndex = 0
     m.pageSize = 4
     m.playerScreen = m.top.findNode("playerScreen")
+    m.providerScreen = m.top.findNode("providerScreen")
     m.selectedService = invalid
 
     actionButton = CreateObject("roSGNode", "Button")
@@ -193,6 +194,8 @@ sub init()
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
     m.actionButtons.observeField("buttonSelected", "onActionSelected")
     m.playerScreen.observeField("closeRequested", "onPlayerClosed")
+    m.providerScreen.observeField("closeRequested", "onProviderClosed")
+    m.providerScreen.observeField("actionRequested", "onProviderActionRequested")
     m.searchBox.observeField("text", "onSearchChanged")
     m.regionButtons.buttonSelected = 0
     m.categoryButtons.buttonSelected = 0
@@ -335,7 +338,37 @@ sub onActionSelected()
         return
     end if
 
+    m.providerScreen.closeRequested = false
+    m.providerScreen.actionRequested = false
+    m.providerScreen.serviceTitle = m.selectedService.title
+    m.providerScreen.serviceCategory = m.selectedService.category
+    m.providerScreen.serviceDescription = m.selectedService.detail
+
     if m.selectedService.DoesExist("streamUrl")
+        m.providerScreen.integrationStatus = "A compatible provider stream is configured. Select PLAY to open the PREFLIX TV player."
+        m.providerScreen.actionLabel = "PLAY"
+        m.providerScreen.actionEnabled = true
+    else if m.selectedService.DoesExist("appId")
+        m.providerScreen.integrationStatus = "An official Roku channel shortcut is configured. The provider's own Roku app handles sign-in and playback."
+        m.providerScreen.actionLabel = "OPEN ROKU APP"
+        m.providerScreen.actionEnabled = true
+    else
+        m.providerScreen.integrationStatus = "This provider does not have a verified Roku content feed, official channel mapping, or authorized direct stream configured yet. This app space is ready for a provider integration; it will not pretend the website itself is playable."
+        m.providerScreen.actionLabel = "NOT AVAILABLE YET"
+        m.providerScreen.actionEnabled = false
+    end if
+
+    m.providerScreen.visible = true
+    m.providerScreen.setFocus(true)
+end sub
+
+sub onProviderActionRequested()
+    if m.providerScreen.actionRequested <> true then return
+    m.providerScreen.actionRequested = false
+
+    if m.selectedService = invalid then return
+    if m.selectedService.DoesExist("streamUrl")
+        m.providerScreen.visible = false
         m.playerScreen.closeRequested = false
         m.playerScreen.visible = true
         m.playerScreen.streamUrl = ""
@@ -345,10 +378,15 @@ sub onActionSelected()
         m.playerScreen.streamFormat = streamFormat
         m.playerScreen.streamUrl = m.selectedService.streamUrl
     else if m.selectedService.DoesExist("appId")
+        m.providerScreen.visible = false
         m.top.launchAppId = m.selectedService.appId
-    else
-        m.detailText.text = "This listing is directory-only right now. It needs an official Roku channel or a provider-authorized HLS/DASH/MP4 stream before playback can be enabled."
     end if
+end sub
+
+sub onProviderClosed()
+    if m.providerScreen.closeRequested <> true then return
+    m.providerScreen.closeRequested = false
+    m.serviceButtons.setFocus(true)
 end sub
 
 sub onPlayerClosed()
