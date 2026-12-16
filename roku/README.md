@@ -7,6 +7,7 @@ PREFLIX for Roku is a native Roku SceneGraph channel with a widescreen 16:9 layo
 - Search across the directory by service name, description, and category.
 - Region filter for Canada and the United States.
 - Service detail text and quick-launch mappings for Tubi, Pluto TV, Plex, and YouTube.
+- Four-at-a-time paginated service results so longer categories fit the TV screen and remain navigable with a Roku remote.
 - Paid-service entries for the services listed by TBCPL, with region/availability notes.
 
 ## Scope and playback
