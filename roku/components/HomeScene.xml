@@ -11,7 +11,7 @@
     <Label text="PREFLIX" translation="[68,24]" width="460" height="68" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
     <Label text="THE STREAMING DIRECTORY FOR YOUR BIG SCREEN" translation="[72,84]" width="760" height="28" font="font:SmallSystemFont" color="0x9BA7BAFF" />
     <Label text="REGION" translation="[72,124]" width="150" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
-    <NavButtonGroup id="regionButtons" translation="[72,150]" layoutDirection="horiz" itemSpacing="8" downFocusTarget="searchBox" />
+    <ButtonGroup id="regionButtons" translation="[72,150]" layoutDirection="horiz" itemSpacing="8" />
     <Label text="SEARCH" translation="[690,124]" width="160" height="24" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
     <TextEditBox id="searchBox" translation="[690,150]" width="500" height="52" hintText="Find a service..." />
     <Label text="BROWSE CATEGORIES" translation="[72,222]" width="500" height="28" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
