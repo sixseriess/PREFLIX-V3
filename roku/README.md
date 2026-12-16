@@ -1,20 +1,17 @@
 # PREFLIX for Roku
 
-A separate Roku SceneGraph channel prototype designed for a widescreen TV interface (16:9), not a phone layout.
+A dedicated Roku SceneGraph channel with a 16:9, TV-first interface (1280×720 logical layout). It is not a stretched phone app.
 
-## Current prototype
-- 1920x1080-style landscape composition
-- Large readable typography and spacious service tiles
-- Roku remote directional focus and selection feedback
-- Separate from Windows and mobile project branches
+## Current build
+- Large readable TV typography and Roku remote navigation.
+- Quick-launch tiles for official Roku apps: Tubi, Pluto TV, Plex, YouTube, and The Roku Channel.
+- Selecting a tile asks Roku to launch that installed channel by its Roku channel ID.
+- Separate `roku-app` branch; Windows and mobile branches are untouched.
 
-## Important playback limitation
-This prototype is a branded service launcher shell. Roku channels cannot reliably open arbitrary streaming websites as if they were Roku apps. Actual service launching requires supported Roku channel deep links / partner integrations, and playback must be provided by each service's authorized Roku app or content integration.
+## TBCPL compatibility
+TBCPL is a web directory linking to third-party streaming sites, not a Roku channel. Roku does not provide a general-purpose browser or webview for a channel to embed that site. This app therefore does not scrape or reproduce TBCPL's third-party streaming links. A Roku-native integration would require authorized content/provider APIs and playback rights.
 
-## Local sideloading
-1. Enable Developer Application Installer on the Roku device using Roku's developer-mode procedure.
-2. Find the Roku device IP address in Settings > Network > About.
-3. Package the contents of this `roku/` directory as a ZIP with `manifest` at the ZIP root.
-4. Open the device's developer installer page from a browser on the same local network and upload the ZIP.
+## Packaging and installation
+The GitHub Actions workflow packages the contents of this directory into a sideload ZIP with `manifest` at the ZIP root. To install, enable Roku developer mode, find the device IP under Settings > Network > About, then upload the ZIP through the Roku developer installer from a browser on the same network.
 
-This is a developer sideload prototype, not a Roku Channel Store release.
+The package has not yet been tested on the Boldever C100R projector. The app launches channels only if they are installed and available in the device's region.
