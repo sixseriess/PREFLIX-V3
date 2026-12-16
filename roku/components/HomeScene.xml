@@ -3,6 +3,7 @@
   <interface>
     <field id="launchAppId" type="string" alwaysNotify="true" />
   </interface>
+  <script type="text/brightscript" uri="pkg:/source/CatalogConfig.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
   <children>
     <Rectangle width="1280" height="720" color="0x071321FF" />
@@ -11,23 +12,26 @@
     <Label text="PREFLIX" translation="[54,24]" width="220" height="62" font="font:LargeBoldSystemFont" color="0xFFF3E7FF" />
     <Label text="ON ROKU" translation="[60,78]" width="110" height="20" font="font:SmallBoldSystemFont" color="0xE9B7AFFF" />
     <ButtonGroup id="regionButtons" visible="false" />
+    <CatalogTask id="homeCatalogTask" />
     <ButtonGroup id="categoryButtons" translation="[300,34]" layoutDirection="horiz" itemSpacing="8" />
     <ButtonGroup id="catalogButtons" translation="[1050,34]" layoutDirection="horiz" itemSpacing="8" />
-    <TextEditBox id="searchBox" translation="[850,112]" width="350" height="42" hintText="Search channels and apps..." />
-    <Label text="PREFLIX ORIGINALS  •  YOUR ENTERTAINMENT HUB" translation="[68,118]" width="720" height="24" font="font:SmallBoldSystemFont" color="0xF0C778FF" />
-    <Rectangle translation="[52,150]" width="1176" height="206" color="0x182A3BFF" />
-    <Rectangle translation="[52,150]" width="1176" height="206" color="0x24394A88" />
-    <Rectangle translation="[52,150]" width="6" height="206" color="0xD84A43FF" />
-    <Label text="WELCOME TO PREFLIX" translation="[82,178]" width="570" height="46" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-    <Label text="Movies, shows, live TV, anime and your favorite apps—all in one place." translation="[84,232]" width="670" height="42" font="font:MediumSystemFont" color="0xD7E1ECFF" />
-    <Label text="Browse the channel directory or discover movies and TV shows." translation="[84,278]" width="650" height="30" font="font:SmallSystemFont" color="0xAFC1D2FF" />
+    <TextEditBox id="searchBox" translation="[850,92]" width="350" height="42" hintText="Search channels and apps..." />
+    <Label text="PREFLIX  •  YOUR ENTERTAINMENT HUB" translation="[68,96]" width="720" height="24" font="font:SmallBoldSystemFont" color="0xF0C778FF" />
+    <Rectangle translation="[52,128]" width="1176" height="92" color="0x182A3BFF" />
+    <Rectangle translation="[52,128]" width="1176" height="92" color="0x24394A88" />
+    <Rectangle translation="[52,128]" width="6" height="92" color="0xD84A43FF" />
+    <Label text="YOUR STREAMING WORLD, ALL IN ONE PLACE" translation="[82,145]" width="950" height="42" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+    <Label text="Movies, TV, anime, live channels and your favorite apps." translation="[84,185]" width="760" height="26" font="font:SmallSystemFont" color="0xD7E1ECFF" />
+    
     <ButtonGroup id="actionButtons" translation="[970,602]" itemSpacing="10" />
-    <Label id="sectionTitle" text="YOUR CHANNELS &amp; APPS" translation="[64,382]" width="650" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-    <Label id="sectionHint" text="Choose a channel to see its details" translation="[700,386]" width="510" height="24" font="font:SmallSystemFont" color="0xB7C6D6FF" horizAlign="right" />
-    <ButtonGroup id="serviceButtons" translation="[64,420]" layoutDirection="horiz" itemSpacing="16" />
-    <ButtonGroup id="pageButtons" translation="[1000,496]" layoutDirection="horiz" itemSpacing="8" />
-    <Rectangle translation="[52,548]" width="1176" height="2" color="0x35465AFF" />
-    <Label text="SELECTED CHANNEL" translation="[64,570]" width="300" height="24" font="font:SmallBoldSystemFont" color="0xEFC779FF" />
+    <Label id="homeCatalogStatus" text="LOADING MOVIES &amp; SHOWS FROM TMDB..." translation="[64,234]" width="900" height="26" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <PosterGrid id="homePosterGrid" translation="[64,266]" basePosterSize="[145,190]" numColumns="7" numRows="3" itemSpacing="[14,18]" posterDisplayMode="scaleToFit" caption1NumLines="1" caption2NumLines="1" />
+    <Label id="sectionTitle" text="PREFLIX CHANNELS &amp; APPS" translation="[64,602]" width="650" height="28" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    <Label id="sectionHint" text="Browse your services" translation="[700,606]" width="510" height="22" font="font:SmallSystemFont" color="0xB7C6D6FF" horizAlign="right" />
+    <ButtonGroup id="serviceButtons" translation="[64,636]" layoutDirection="horiz" itemSpacing="12" />
+    <ButtonGroup id="pageButtons" translation="[1000,674]" layoutDirection="horiz" itemSpacing="8" />
+    <Rectangle translation="[52,590]" width="1176" height="2" color="0x35465AFF" />
+    
     <Label id="detailTitle" text="CHOOSE A CHANNEL" translation="[64,598]" width="700" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
     <Label id="detailText" text="Channel information and availability will appear here." translation="[64,632]" width="850" height="48" font="font:SmallSystemFont" color="0xB7C6D6FF" />
     <Label text="PREFLIX  •  HOME" translation="[1040,678]" width="190" height="20" font="font:SmallBoldSystemFont" color="0xEFC779FF" horizAlign="right" />
