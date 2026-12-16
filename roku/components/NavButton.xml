@@ -2,6 +2,7 @@
 <component name="NavButton" extends="Button">
   <interface>
     <field id="downFocusTarget" type="string" />
+    <field id="actionName" type="string" />
   </interface>
   <script type="text/brightscript" uri="pkg:/components/NavButton.brs" />
 </component>
