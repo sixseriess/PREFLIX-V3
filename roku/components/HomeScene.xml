@@ -18,6 +18,7 @@
     <Rectangle translation="[650,40]" width="1" height="112" color="0x34415AFF" />
     <Label text="YOUR REGION" translation="[684,48]" width="180" height="22" font="font:SmallBoldSystemFont" color="0xAEBBD0FF" />
     <ButtonGroup id="regionButtons" translation="[680,78]" layoutDirection="horiz" itemSpacing="8" />
+    <ButtonGroup id="catalogButtons" translation="[450,126]" layoutDirection="horiz" itemSpacing="8" />
     <Label text="FIND SOMETHING TO WATCH" translation="[72,205]" width="470" height="22" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
     <TextEditBox id="searchBox" translation="[72,232]" width="1136" height="48" hintText="Search services, channels and categories..." />
     <Label text="BROWSE BY CATEGORY" translation="[72,300]" width="500" height="28" font="font:MediumBoldSystemFont" color="0xF4F6FFFF" />
@@ -34,6 +35,7 @@
     <ButtonGroup id="actionButtons" translation="[970,632]" layoutDirection="horiz" itemSpacing="8" />
     <Label text="PREFLIX  /  MADE FOR THE BIG SCREEN" translation="[72,696]" width="680" height="18" font="font:SmallSystemFont" color="0x64728DFF" />
     <ProviderAppScreen id="providerScreen" visible="false" />
+    <CatalogScreen id="catalogScreen" visible="false" />
     <PlayerScreen id="playerScreen" visible="false" />
   </children>
 </component>
