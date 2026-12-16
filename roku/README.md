@@ -44,3 +44,10 @@ TBCPL is a directory of third-party destinations, not the operator of those site
 Roku UI layout update: button groups are configured for horizontal navigation rows.
 
 Remote navigation fix: directional focus transitions use focus-chain checks.
+
+
+## Movies & TV discovery catalog
+
+A native **DISCOVER** screen is included with Trending, Movies, and TV Shows views. It uses the TMDB API to load current popular/trending title metadata and poster artwork; it does not provide video streams or unlock paid services. TMDB requires an API key. Add your own key in `roku/source/CatalogConfig.brs` by replacing `YOUR_TMDB_API_KEY`. For non-commercial use, follow TMDB's attribution requirements and terms; commercial use requires a separate license. This product uses the TMDB API but is not endorsed or certified by TMDB. See [TMDB API setup](https://developer.themoviedb.org/docs/getting-started) and [TMDB attribution requirements](https://developer.themoviedb.org/docs/faq).
+
+The catalog is metadata-only at this stage. Selecting a title displays its overview; it does not claim that the title is playable in PREFLIX. Playback must be connected separately to authorized services.
