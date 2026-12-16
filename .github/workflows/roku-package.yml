@@ -24,13 +24,35 @@ jobs:
           test -f roku/components/PlayerScreen.brs
           test -f roku/components/ProviderAppScreen.xml
           test -f roku/components/ProviderAppScreen.brs
+          test -f roku/components/CatalogScreen.xml
+          test -f roku/components/CatalogScreen.brs
+          test -f roku/components/CatalogTask.xml
+          test -f roku/components/CatalogTask.brs
+          test -f roku/source/CatalogConfig.brs
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
-          for path in ("roku/components/HomeScene.xml", "roku/components/PlayerScreen.xml", "roku/components/ProviderAppScreen.xml"):
+          for path in ("roku/components/HomeScene.xml", "roku/components/PlayerScreen.xml", "roku/components/ProviderAppScreen.xml", "roku/components/CatalogScreen.xml", "roku/components/CatalogTask.xml"):
               ET.parse(path)
               print(f"XML OK: {path}")
           PY
           grep -q "TBCPL directory listing only" roku/components/HomeScene.brs
+      - name: Configure catalog API key
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -n "$TMDB_API_KEY" ]; then
+            python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path("roku/source/CatalogConfig.brs")
+          content = path.read_text()
+          content = content.replace("YOUR_TMDB_API_KEY", os.environ["TMDB_API_KEY"])
+          path.write_text(content)
+          print("TMDB API key configured for package.")
+          PY
+          else
+            echo "TMDB_API_KEY secret not set; catalog will display setup instructions."
+          fi
       - name: Package sideload ZIP
         run: |
           mkdir -p dist
