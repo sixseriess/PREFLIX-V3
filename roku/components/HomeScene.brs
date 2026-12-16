@@ -425,17 +425,13 @@ end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
-    if key = "down" and m.regionButtons.isInFocusChain()
+
+    ' Top navigation: make Discover reachable from the category row.
+    if key = "right" and m.categoryButtons.isInFocusChain()
         m.catalogButtons.setFocus(true)
         return true
-    else if key = "up" and m.searchBox.isInFocusChain()
-        m.regionButtons.setFocus(true)
-        return true
-    else if key = "left" and m.regionButtons.isInFocusChain()
-        m.catalogButtons.setFocus(true)
-        return true
-    else if key = "right" and m.catalogButtons.isInFocusChain()
-        m.regionButtons.setFocus(true)
+    else if key = "left" and m.catalogButtons.isInFocusChain()
+        m.categoryButtons.setFocus(true)
         return true
     else if key = "down" and m.catalogButtons.isInFocusChain()
         m.searchBox.setFocus(true)
@@ -457,14 +453,23 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     else if key = "up" and m.serviceButtons.isInFocusChain()
         m.categoryButtons.setFocus(true)
         return true
+    else if key = "down" and m.serviceButtons.isInFocusChain()
+        m.pageButtons.setFocus(true)
+        return true
+    else if key = "up" and m.pageButtons.isInFocusChain()
+        m.serviceButtons.setFocus(true)
+        return true
     else if key = "right" and m.serviceButtons.isInFocusChain()
         m.actionButtons.setFocus(true)
         return true
-    else if key = "left" and m.serviceButtons.isInFocusChain()
-        m.pageButtons.setFocus(true)
+    else if key = "left" and m.actionButtons.isInFocusChain()
+        m.serviceButtons.setFocus(true)
         return true
     else if key = "right" and m.pageButtons.isInFocusChain()
-        m.serviceButtons.setFocus(true)
+        m.actionButtons.setFocus(true)
+        return true
+    else if key = "left" and m.actionButtons.isInFocusChain()
+        m.pageButtons.setFocus(true)
         return true
     else if key = "OK" and m.pageButtons.isInFocusChain()
         pageCount = Int((m.visibleServices.count() + m.pageSize - 1) / m.pageSize)
@@ -475,12 +480,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
         renderServices()
         if m.serviceButtons.getChildCount() > 0 then m.serviceButtons.setFocus(true)
-        return true
-    else if key = "left" and m.actionButtons.isInFocusChain()
-        m.serviceButtons.setFocus(true)
-        return true
-    else if key = "up" and m.actionButtons.isInFocusChain()
-        m.serviceButtons.setFocus(true)
         return true
     end if
     return false
