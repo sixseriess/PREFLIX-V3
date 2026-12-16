@@ -1,4 +1,5 @@
 name: PREFLIX Roku Package
+# Rebuild after Roku startup crash fix.
 
 on:
   workflow_dispatch:
