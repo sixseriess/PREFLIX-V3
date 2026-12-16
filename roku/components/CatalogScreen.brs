@@ -5,6 +5,8 @@ sub init()
     m.modes = m.top.findNode("catalogModes")
     m.task = m.top.findNode("catalogTask")
     m.apiKey = getCatalogApiKey()
+    m.hasLoaded = false
+    m.top.observeField("visible", "onVisibilityChanged")
     m.modeNames = ["trending", "movies", "shows"]
 
     for each modeName in ["TRENDING", "MOVIES", "TV SHOWS"]
@@ -22,7 +24,18 @@ sub init()
     m.task.observeField("errorMessage", "onErrorMessage")
     m.top.closeRequested = false
     m.modes.buttonSelected = 0
-    loadMode(0)
+end sub
+
+sub onVisibilityChanged()
+    if m.top.visible
+        m.modes.setFocus(true)
+        if not m.hasLoaded
+            m.hasLoaded = true
+            loadMode(0)
+        end if
+    else
+        m.task.control = "STOP"
+    end if
 end sub
 
 sub loadMode(index as Integer)
