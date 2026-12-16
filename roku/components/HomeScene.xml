@@ -21,7 +21,7 @@
     <Label text="WELCOME TO PREFLIX" translation="[82,178]" width="570" height="46" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
     <Label text="Movies, shows, live TV, anime and your favorite apps—all in one place." translation="[84,232]" width="670" height="42" font="font:MediumSystemFont" color="0xD7E1ECFF" />
     <Label text="Browse the channel directory or discover movies and TV shows." translation="[84,278]" width="650" height="30" font="font:SmallSystemFont" color="0xAFC1D2FF" />
-    <ButtonGroup id="actionButtons" translation="[82,310]" itemSpacing="10" />
+    <ButtonGroup id="actionButtons" translation="[970,602]" itemSpacing="10" />
     <Label text="YOUR CHANNELS &amp; APPS" translation="[64,382]" width="650" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
     <Label id="sectionHint" text="Choose a channel to see its details" translation="[700,386]" width="510" height="24" font="font:SmallSystemFont" color="0xB7C6D6FF" horizAlign="right" />
     <ButtonGroup id="serviceButtons" translation="[64,420]" layoutDirection="horiz" itemSpacing="16" />
