@@ -426,6 +426,18 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     else if key = "up" and m.searchBox.isInFocusChain()
         m.regionButtons.setFocus(true)
         return true
+    else if key = "left" and m.regionButtons.isInFocusChain()
+        m.catalogButtons.setFocus(true)
+        return true
+    else if key = "right" and m.catalogButtons.isInFocusChain()
+        m.regionButtons.setFocus(true)
+        return true
+    else if key = "down" and m.catalogButtons.isInFocusChain()
+        m.searchBox.setFocus(true)
+        return true
+    else if key = "up" and m.searchBox.isInFocusChain()
+        m.catalogButtons.setFocus(true)
+        return true
     else if key = "down" and m.searchBox.isInFocusChain()
         m.categoryButtons.setFocus(true)
         return true
