@@ -1,0 +1,37 @@
+{
+  "name": "preflix-v2",
+  "version": "1.0.0",
+  "description": "PREFLIX V2 - Free Windows Entertainment Hub",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "allowScripts": {
+    "electron@34.5.8": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "devDependencies": {
+    "electron": "^34.5.8",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.preflix.app",
+    "productName": "PREFLIX V2",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "styles.css",
+      "package.json"
+    ]
+  }
+}

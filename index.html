@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREFLIX</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">P</span><span>PREFLIX</span></div>
+    <div class="side-label">MENU</div>
+    <button class="nav active" data-page="home">⌂ <span>Home</span></button>
+    <button class="nav" data-page="movies">▣ <span>Movies</span></button>
+    <button class="nav" data-page="shows">▤ <span>TV Shows</span></button>
+    <button class="nav" data-page="anime">✦ <span>Anime</span></button>
+    <button class="nav" data-page="live">◉ <span>Live TV</span></button>
+    <button class="nav" data-page="music">♫ <span>Music</span></button>
+    <div class="side-label space-label">YOUR LIBRARY</div>
+    <button class="nav" data-page="watchlist">♡ <span>Watchlist</span></button>
+    <button class="nav" data-page="history">◷ <span>History</span></button>
+    <div class="side-bottom"><span class="online-dot"></span> FREE FOREVER <small>Windows edition</small></div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="breadcrumb">PREFLIX <span>/</span> <b id="pageName">Home</b></div>
+      <div class="top-tools">
+        <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search services..." autocomplete="off"></div>
+        <div class="profile">P</div>
+      </div>
+    </header>
+
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> YOUR ENTERTAINMENT COMMAND CENTER</div>
+          <h1>Entertainment.<br><em>Without limits.</em></h1>
+          <p>Your movies, shows, anime and music destinations, all brought together in one place.</p>
+          <button class="primary" id="exploreBtn">Explore platforms <span>↗</span></button>
+        </div>
+        <div class="hero-visual">
+          <div class="glow g1"></div><div class="glow g2"></div>
+          <div class="floating-card card-a"><div class="fake-art art-a">CINEMA</div><span>YOUR NEXT MOVIE</span></div>
+          <div class="floating-card card-b"><div class="fake-art art-b">SERIES</div><span>YOUR NEXT SERIES</span></div>
+          <div class="floating-card card-c"><div class="fake-art art-c">ANIME</div><span>YOUR NEXT WORLD</span></div>
+          <div class="visual-orbit"></div>
+        </div>
+        <div class="hero-bottom"><span>ONE APP. YOUR ENTERTAINMENT.</span><span>BUILT FOR WINDOWS · FREE</span></div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">FIND YOUR NEXT FAVORITE</span><h2>Explore categories</h2></div><span class="hint">CHOOSE YOUR EXPERIENCE</span></div>
+      <div class="category-grid">
+        <button class="category" data-page="movies"><span class="category-icon red">▣</span><strong>Movies</strong><small>Films & cinema</small><b>↗</b></button>
+        <button class="category" data-page="shows"><span class="category-icon purple">▤</span><strong>TV Shows</strong><small>Series & episodes</small><b>↗</b></button>
+        <button class="category" data-page="anime"><span class="category-icon blue">✦</span><strong>Anime</strong><small>Animation & more</small><b>↗</b></button>
+        <button class="category" data-page="live"><span class="category-icon orange">◉</span><strong>Live TV</strong><small>Channels & broadcasts</small><b>↗</b></button>
+        <button class="category" data-page="music"><span class="category-icon green">♫</span><strong>Music</strong><small>Listen & discover</small><b>↗</b></button>
+      </div>
+
+      <div class="section-heading service-heading"><div><span class="eyebrow">DISCOVER SOMETHING NEW</span><h2>Streaming platforms</h2></div><span class="hint">SELECT TO OPEN</span></div>
+      <div class="service-grid" id="serviceGrid"></div>
+
+      <div class="directory">
+        <div class="directory-icon">P</div>
+        <div class="directory-copy"><span class="eyebrow">YOUR MAIN DISCOVERY DESTINATION</span><h2>TBCPL Directory</h2><p>Explore the TBCPL directory from directly inside PREFLIX.</p></div>
+        <button class="outline" data-url="https://tbcpl.lol/" data-name="TBCPL">Open directory ↗</button>
+      </div>
+    </section>
+
+    <section id="catalogView" class="hidden">
+      <div class="page-heading"><span class="eyebrow">YOUR ENTERTAINMENT</span><h1 id="catalogTitle">Movies</h1><p id="catalogDesc">Explore available platforms.</p></div>
+      <div class="service-grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="playerView" class="hidden">
+      <div class="player-toolbar"><button class="back-btn" id="backBtn">← Back</button><b id="playingName">Now browsing</b><button class="outline small" id="externalBtn">Open externally ↗</button></div>
+      <div class="browser-wrap">
+        <div class="browser-loading" id="browserLoading"><div class="spinner"></div><b>Opening destination...</b><p>Some platforms don't permit embedded playback. You can use Open externally if needed.</p></div>
+        <webview id="serviceWebview" src="about:blank" allowpopups="false" partition="persist:preflix" webpreferences="contextIsolation=yes,nodeIntegration=no"></webview>
+      </div>
+    </section>
+    <footer>PREFLIX <span>YOUR ENTERTAINMENT COMMAND CENTER · FREE FOREVER</span></footer>
+  </main>
+</div>
+
+<script>
+const services = [
+ {name:"Tubi",desc:"Free movies and television",url:"https://tubitv.com/",tag:"FREE",color:"tubi",icon:"T",types:["movies","shows"]},
+ {name:"Pluto TV",desc:"Live channels and on-demand",url:"https://pluto.tv/",tag:"FREE",color:"pluto",icon:"P",types:["movies","shows","live"]},
+ {name:"Plex",desc:"Free streaming and media library",url:"https://watch.plex.tv/",tag:"FREE",color:"plex",icon:"P",types:["movies","shows","live"]},
+ {name:"CBC Gem",desc:"Canadian shows and originals",url:"https://gem.cbc.ca/",tag:"CANADA",color:"cbc",icon:"G",types:["movies","shows","live"]},
+ {name:"NFB",desc:"Films and documentaries",url:"https://www.nfb.ca/film/",tag:"FREE",color:"nfb",icon:"N",types:["movies"]},
+ {name:"YouTube",desc:"Videos, music and creators",url:"https://www.youtube.com/",tag:"VIDEO",color:"youtube",icon:"▶",types:["movies","shows","anime","music"]},
+ {name:"YouTube Music",desc:"Music, mixes and playlists",url:"https://music.youtube.com/",tag:"MUSIC",color:"youtube",icon:"♫",types:["music"]},
+ {name:"Netflix",desc:"Subscription streaming",url:"https://www.netflix.com/",tag:"SUBSCRIPTION",color:"netflix",icon:"N",types:["movies","shows","anime"]},
+ {name:"Crunchyroll",desc:"Anime streaming platform",url:"https://www.crunchyroll.com/",tag:"SERVICE",color:"crunchy",icon:"C",types:["anime"]},
+ {name:"Apple TV",desc:"Apple shows and movies",url:"https://tv.apple.com/",tag:"SUBSCRIPTION",color:"apple",icon:"TV",types:["movies","shows"]}
+];
+
+const $ = s => document.querySelector(s);
+let currentUrl = "";
+let currentPage = "home";
+let previousPage = "home";
+
+function serviceCard(s) {
+ return `<button class="service-card" data-url="${s.url}" data-name="${s.name}">
+ <span class="service-logo ${s.color}">${s.icon}</span>
+ <span class="service-info"><strong>${s.name}</strong><small>${s.desc}</small></span>
+ <span class="service-tag">${s.tag}</span><span class="service-arrow">↗</span></button>`;
+}
+function renderServices() {
+ $("#serviceGrid").innerHTML = services.map(serviceCard).join("");
+}
+function openService(url,name) {
+ if (!/^https?:\/\//i.test(url)) return;
+ previousPage = currentPage;
+ currentUrl = url;
+ $("#homeView").classList.add("hidden");
+ $("#catalogView").classList.add("hidden");
+ $("#playerView").classList.remove("hidden");
+ $("#pageName").textContent = name;
+ $("#playingName").textContent = name;
+ $("#browserLoading").classList.remove("gone");
+ $("#serviceWebview").src = url;
+ currentPage = "player";
+}
+function showPage(page) {
+ currentPage = page;
+ $("#playerView").classList.add("hidden");
+ const home = page === "home";
+ $("#homeView").classList.toggle("hidden",!home);
+ $("#catalogView").classList.toggle("hidden",home);
+ const names = {home:"Home",movies:"Movies",shows:"TV Shows",anime:"Anime",live:"Live TV",music:"Music",watchlist:"Watchlist",history:"History"};
+ $("#pageName").textContent = names[page] || "Home";
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if (!home) {
+  $("#catalogTitle").textContent = names[page] || page;
+  $("#catalogDesc").textContent = page==="music"?"Discover music and listening platforms.":page==="watchlist"?"Your saved entertainment destinations will appear here.":page==="history"?"Your recently visited platforms will appear here.":"Explore platforms for "+(names[page]||page)+".";
+  const picks = services.filter(s=>s.types.includes(page));
+  $("#catalogGrid").innerHTML = picks.length ? picks.map(serviceCard).join("") : `<div class="empty-state">Nothing saved here yet.</div>`;
+ }
+}
+renderServices();
+document.addEventListener("click",e=>{
+ const page = e.target.closest("[data-page]");
+ if (page) {showPage(page.dataset.page);return;}
+ const item = e.target.closest("[data-url]");
+ if (item) openService(item.dataset.url,item.dataset.name || "TBCPL");
+});
+$("#exploreBtn").addEventListener("click",()=>document.querySelector(".service-heading").scrollIntoView({behavior:"smooth"}));
+$("#backBtn").addEventListener("click",()=>showPage(previousPage==="player"?"home":previousPage));
+$("#externalBtn").addEventListener("click",()=>{if(currentUrl) window.preflix.openExternal(currentUrl);});
+const browser = $("#serviceWebview");
+browser.addEventListener("did-start-loading",()=>$("#browserLoading").classList.remove("gone"));
+browser.addEventListener("did-stop-loading",()=>$("#browserLoading").classList.add("gone"));
+browser.addEventListener("did-fail-load",e=>{
+ if(e.errorCode!==-3) {
+  $("#browserLoading").classList.remove("gone");
+  $("#browserLoading").innerHTML="<b>Unable to load this platform</b><p>This service may block embedded browsing. Try Open externally.</p>";
+ }
+});
+$("#searchInput").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll(".service-card").forEach(card=>card.classList.toggle("hidden",!card.innerText.toLowerCase().includes(q)));
+});
+</script>
+</body>
+</html>
