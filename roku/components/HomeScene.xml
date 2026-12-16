@@ -5,28 +5,36 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x071321FF" />
-    <Rectangle width="1280" height="720" color="0x10182766" />
-    <Rectangle translation="[0,0]" width="1280" height="5" color="0xD84A43FF" />
+    <Rectangle width="1280" height="720" color="0x07130FFF" />
+    <Rectangle width="1280" height="720" color="0x0D211A66" />
+    <Rectangle translation="[0,0]" width="1280" height="5" color="0xD6A85CFF" />
     <Label text="PREFLIX" translation="[54,24]" width="220" height="62" font="font:LargeBoldSystemFont" color="0xFFF3E7FF" />
-    <Label text="ON ROKU" translation="[60,78]" width="110" height="20" font="font:SmallBoldSystemFont" color="0xE9B7AFFF" />
+    <Label text="ON ROKU" translation="[60,78]" width="110" height="20" font="font:SmallBoldSystemFont" color="0xD6C18FFF" />
     <ButtonGroup id="regionButtons" visible="false" />
     <ButtonGroup id="categoryButtons" translation="[300,34]" layoutDirection="horiz" itemSpacing="8" />
     <ButtonGroup id="catalogButtons" translation="[1050,34]" layoutDirection="horiz" itemSpacing="8" />
     <TextEditBox id="searchBox" translation="[850,112]" width="350" height="42" hintText="Search channels and apps..." />
     <Label text="PREFLIX ORIGINALS  •  YOUR ENTERTAINMENT HUB" translation="[68,118]" width="720" height="24" font="font:SmallBoldSystemFont" color="0xF0C778FF" />
-    <Rectangle translation="[52,150]" width="1176" height="206" color="0x182A3BFF" />
-    <Rectangle translation="[52,150]" width="1176" height="206" color="0x24394A88" />
-    <Rectangle translation="[52,150]" width="6" height="206" color="0xD84A43FF" />
+    <Rectangle translation="[52,150]" width="1176" height="206" color="0x12271FFF" />
+    <Rectangle translation="[52,150]" width="1176" height="206" color="0x1B3A2B88" />
+    <Rectangle translation="[52,150]" width="6" height="206" color="0xD6A85CFF" />
     <Label text="WELCOME TO PREFLIX" translation="[82,178]" width="570" height="46" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
     <Label text="Movies, shows, live TV, anime and your favorite apps—all in one place." translation="[84,232]" width="670" height="42" font="font:MediumSystemFont" color="0xD7E1ECFF" />
     <Label text="Browse the channel directory or discover movies and TV shows." translation="[84,278]" width="650" height="30" font="font:SmallSystemFont" color="0xAFC1D2FF" />
     <ButtonGroup id="actionButtons" translation="[970,602]" itemSpacing="10" />
     <Label id="sectionTitle" text="YOUR CHANNELS &amp; APPS" translation="[64,382]" width="650" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
     <Label id="sectionHint" text="Choose a channel to see its details" translation="[700,386]" width="510" height="24" font="font:SmallSystemFont" color="0xB7C6D6FF" horizAlign="right" />
+    <Rectangle translation="[54,410]" width="280" height="112" color="0x183A2AFF" />
+    <Rectangle translation="[346,410]" width="280" height="112" color="0x183A2AFF" />
+    <Rectangle translation="[638,410]" width="280" height="112" color="0x183A2AFF" />
+    <Rectangle translation="[930,410]" width="280" height="112" color="0x183A2AFF" />
+    <Rectangle translation="[54,410]" width="280" height="3" color="0xD6A85CFF" />
+    <Rectangle translation="[346,410]" width="280" height="3" color="0xD6A85CFF" />
+    <Rectangle translation="[638,410]" width="280" height="3" color="0xD6A85CFF" />
+    <Rectangle translation="[930,410]" width="280" height="3" color="0xD6A85CFF" />
     <ButtonGroup id="serviceButtons" translation="[64,420]" layoutDirection="horiz" itemSpacing="16" />
     <ButtonGroup id="pageButtons" translation="[1000,496]" layoutDirection="horiz" itemSpacing="8" />
-    <Rectangle translation="[52,548]" width="1176" height="2" color="0x35465AFF" />
+    <Rectangle translation="[52,548]" width="1176" height="2" color="0x345342FF" />
     <Label text="SELECTED CHANNEL" translation="[64,570]" width="300" height="24" font="font:SmallBoldSystemFont" color="0xEFC779FF" />
     <Label id="detailTitle" text="CHOOSE A CHANNEL" translation="[64,598]" width="700" height="30" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
     <Label id="detailText" text="Channel information and availability will appear here." translation="[64,632]" width="850" height="48" font="font:SmallSystemFont" color="0xB7C6D6FF" />
