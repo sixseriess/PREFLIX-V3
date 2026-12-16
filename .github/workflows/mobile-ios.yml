@@ -11,7 +11,10 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    # macos-14 is a stable hosted image; avoid the macos-15 queue that left
+    # the previous jobs without an assigned runner (runner_id: 0).
+    runs-on: macos-14
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: mobile
