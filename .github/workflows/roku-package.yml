@@ -65,6 +65,10 @@ jobs:
 
           print("TMDB v3 API key injected and verified (value hidden).")
           PY
+      - name: Validate BrightScript with BrighterScript
+        run: |
+          npm install --global brighterscript@0.73.8
+          bsc --root-dir ./roku --create-package false --copy-to-staging false
       - name: Package sideload ZIP
         run: |
           mkdir -p dist

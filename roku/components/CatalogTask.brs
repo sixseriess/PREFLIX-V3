@@ -30,7 +30,7 @@ function requestCatalog(endpoint as String, apiKey as String) as Object
     end if
 
     response = event.GetString()
-    responseCode = transfer.GetResponseCode()
+    responseCode = event.GetResponseCode()
 
     if response = invalid or response = ""
         if responseCode > 0
