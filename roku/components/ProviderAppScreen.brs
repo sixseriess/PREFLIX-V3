@@ -11,6 +11,7 @@ sub init()
     m.actionButton.height = 64
     m.actions.appendChild(m.actionButton)
     m.actions.buttonSelected = 0
+    m.actions.observeField("buttonSelected", "onActionSelected")
 
     m.top.observeField("serviceTitle", "refresh")
     m.top.observeField("serviceCategory", "refresh")
@@ -29,6 +30,10 @@ sub refresh()
     if m.top.integrationStatus <> invalid then m.status.text = m.top.integrationStatus
     if m.top.actionLabel <> invalid then m.actionButton.text = m.top.actionLabel
     m.actionButton.disabled = (m.top.actionEnabled <> true)
+end sub
+
+sub onActionSelected()
+    if m.top.actionEnabled = true then m.top.actionRequested = true
 end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
