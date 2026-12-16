@@ -8,10 +8,13 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/PlayerScreen.brs" />
   <children>
-    <Rectangle width="1280" height="720" color="0x05070CFF" />
-    <Label id="playerTitle" text="PREFLIX PLAYER" translation="[72,32]" width="1000" height="56" font="font:LargeBoldSystemFont" color="0xF7F8FCFF" />
-    <Video id="video" translation="[72,112]" width="1136" height="520" />
-    <Label id="playerStatus" text="Preparing stream..." translation="[72,646]" width="1000" height="32" font="font:SmallSystemFont" color="0xAAB5C6FF" />
-    <Label text="BACK: RETURN TO DIRECTORY" translation="[900,646]" width="310" height="32" font="font:SmallBoldSystemFont" color="0x8B5CF6FF" />
+    <Rectangle width="1280" height="720" color="0x03050AFF" />
+    <Rectangle width="1280" height="5" color="0x9B6BFFFF" />
+    <Label text="PREFLIX  /  NOW PLAYING" translation="[72,30]" width="500" height="24" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
+    <Label id="playerTitle" text="PREFLIX PLAYER" translation="[72,62]" width="1100" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+    <Rectangle translation="[58,124]" width="1164" height="514" color="0x111827FF" />
+    <Video id="video" translation="[72,138]" width="1136" height="486" />
+    <Label id="playerStatus" text="Preparing stream..." translation="[72,654]" width="850" height="28" font="font:SmallSystemFont" color="0xAAB7CCFF" />
+    <Label text="BACK  /  EXIT PLAYER" translation="[920,654]" width="290" height="28" font="font:SmallBoldSystemFont" color="0xA879FFFF" />
   </children>
 </component>
