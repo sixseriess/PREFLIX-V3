@@ -11,7 +11,6 @@ function requestCatalog(endpoint as String, apiKey as String) as Object
     transfer.SetUrl(url)
     transfer.SetCertificatesFile("common:/certs/ca-bundle.crt")
     transfer.SetMessagePort(port)
-    transfer.SetConnectionTimeout(10000)
     transfer.RetainBodyOnError(true)
     transfer.AddHeader("Accept", "application/json")
 
