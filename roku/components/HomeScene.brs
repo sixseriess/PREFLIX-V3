@@ -110,7 +110,7 @@ sub init()
             { title: "Apple TV+ (tv.apple.com)", detail: "Official Apple TV Roku app. Sign in with your Apple Account.", appId: "551012", region: "BOTH" },
             { title: "Amazon Prime (amazon.com)", detail: "Official Prime Video Roku app. Sign in with your Amazon account.", appId: "13", region: "BOTH" },
             { title: "Paramount+ (paramountplus.com)", detail: "Official Paramount+ Roku app. Sign in with your account.", appId: "31440", region: "BOTH" },
-            { title: "Crunchyroll (sso.crunchyroll.com)", detail: "Official anime subscription service. No verified Roku launch mapping configured.", region: "BOTH" },
+            { title: "Crunchyroll (sso.crunchyroll.com)", detail: "Open The Roku Channel and find the Crunchyroll subscription. US only; a Crunchyroll Premium subscription through Roku is required.", appId: "151908", region: "US" },
             { title: "MGM+ (mgmplus.com)", detail: "Official subscription service; availability is region-limited.", region: "US" },
             { title: "Peacock (peacocktv.com)", detail: "Official Peacock Roku app. US availability; sign in with your account.", appId: "593099", region: "US" },
             { title: "AMC+ (amcplus.com)", detail: "Official subscription service; availability is region-limited.", region: "US" }
