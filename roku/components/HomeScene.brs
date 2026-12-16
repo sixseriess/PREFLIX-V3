@@ -1,21 +1,25 @@
 sub init()
     m.services = [
-        { title: "TUBI", url: "https://tubitv.com/" },
-        { title: "PLUTO TV", url: "https://pluto.tv/" },
-        { title: "PLEX", url: "https://www.plex.tv/" },
-        { title: "YOUTUBE", url: "https://www.youtube.com/tv" },
-        { title: "CBC GEM", url: "https://gem.cbc.ca/" }
+        { title: "TUBI", id: "41468" },
+        { title: "PLUTO TV", id: "74519" },
+        { title: "PLEX", id: "13535" },
+        { title: "YOUTUBE", id: "837" },
+        { title: "ROKU CHANNEL", id: "151908" }
     ]
+
     m.buttons = m.top.findNode("serviceButtons")
     m.status = m.top.findNode("status")
+
     for each service in m.services
         button = CreateObject("roSGNode", "Button")
         button.text = service.title
-        button.minWidth = 260
-        button.maxWidth = 300
-        button.height = 112
+        button.minWidth = 190
+        button.maxWidth = 210
+        button.height = 86
+        button.id = service.id
         m.buttons.appendChild(button)
     end for
+
     m.buttons.observeField("buttonSelected", "onServiceSelected")
     m.buttons.setFocus(true)
 end sub
@@ -23,7 +27,8 @@ end sub
 sub onServiceSelected()
     index = m.buttons.buttonSelected
     if index >= 0 and index < m.services.count()
-        m.status.text = m.services[index].title + " selected"
-        ' A service launch needs a supported Roku deep link or partner integration.
+        service = m.services[index]
+        m.status.text = "Opening " + service.title + "..."
+        m.top.launchAppId = service.id
     end if
 end sub
