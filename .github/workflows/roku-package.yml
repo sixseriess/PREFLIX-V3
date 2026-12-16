@@ -1,0 +1,33 @@
+name: PREFLIX Roku Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [roku-app]
+    paths:
+      - "roku/**"
+      - ".github/workflows/roku-package.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Roku app
+        uses: actions/checkout@v4
+      - name: Validate required files
+        run: |
+          test -f roku/manifest
+          test -f roku/source/main.brs
+          test -f roku/components/HomeScene.xml
+          test -f roku/components/HomeScene.brs
+      - name: Package sideload ZIP
+        run: |
+          mkdir -p dist
+          cd roku
+          zip -r ../dist/PREFLIX-Roku.zip manifest source components
+      - name: Upload Roku package
+        uses: actions/upload-artifact@v4
+        with:
+          name: preflix-roku-sideload
+          path: dist/PREFLIX-Roku.zip
+          if-no-files-found: error
