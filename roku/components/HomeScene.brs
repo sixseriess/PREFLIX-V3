@@ -136,6 +136,8 @@ sub init()
     m.activeCategory = 0
     m.visibleServices = []
     m.regionButtons = m.top.findNode("regionButtons")
+    m.catalogButtons = m.top.findNode("catalogButtons")
+    m.catalogScreen = m.top.findNode("catalogScreen")
     m.categoryButtons = m.top.findNode("categoryButtons")
     m.serviceButtons = m.top.findNode("serviceButtons")
     m.searchBox = m.top.findNode("searchBox")
@@ -191,7 +193,16 @@ sub init()
         m.categoryButtons.appendChild(button)
     end for
 
+    catalogButton = CreateObject("roSGNode", "NavButton")
+    catalogButton.text = "DISCOVER"
+    catalogButton.minWidth = 170
+    catalogButton.maxWidth = 190
+    catalogButton.height = 48
+    m.catalogButtons.appendChild(catalogButton)
+
     m.regionButtons.observeField("buttonSelected", "onRegionSelected")
+    m.catalogButtons.observeField("buttonSelected", "onCatalogSelected")
+    m.catalogScreen.observeField("closeRequested", "onCatalogClosed")
     m.categoryButtons.observeField("buttonSelected", "onCategorySelected")
     m.serviceButtons.observeField("buttonSelected", "onServiceSelected")
     m.actionButtons.observeField("buttonSelected", "onActionSelected")
@@ -203,6 +214,18 @@ sub init()
     m.categoryButtons.buttonSelected = 0
     showCategory(0)
     m.regionButtons.setFocus(true)
+end sub
+
+sub onCatalogSelected()
+    m.catalogScreen.closeRequested = false
+    m.catalogScreen.visible = true
+    m.catalogScreen.setFocus(true)
+end sub
+
+sub onCatalogClosed()
+    if m.catalogScreen.closeRequested <> true then return
+    m.catalogScreen.closeRequested = false
+    m.catalogButtons.setFocus(true)
 end sub
 
 sub onRegionSelected()
